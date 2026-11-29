@@ -336,6 +336,11 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             <span class="flex-1 text-left">Expenses</span>
           </button>
+
+          <button type="button" onclick="downloadFullExcelBackup(); closeMobileSidebar();" class="nav-pill w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-full text-emerald-300 hover:bg-white/10 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span class="flex-1 text-left">Download Full Backup</span>
+          </button>
         </nav>
       </div>
     </div>
@@ -1707,9 +1712,9 @@
               client_id: String(pickField(r, ["Client_ID", "client_id", "id"], "CL-" + (idx + 1))).trim(),
               name: String(pickField(r, ["Client_Name", "Party_Name", "name", "client_name"], "")).trim(),
               phone: String(pickField(r, ["Phone", "Mobile", "phone", "mobile"], "")).trim(),
-              address: String(pickField(r, ["Address", "address", "City"], "")).trim(),
-              type: String(pickField(r, ["Type", "Party_Type", "type"], "Customer")).trim(),
-              opening_balance: round2(pickField(r, ["Opening_Balance", "opening_balance"], 0)),
+              address: String(pickField(r, ["GSTIN_Address", "Address", "address", "City"], "")).trim(),
+              type: String(pickField(r, ["Party_Type", "Type", "type"], "Customer")).trim(),
+              opening_balance: round2(pickField(r, ["Opening_Bal", "Opening_Balance", "opening_balance"], 0)),
               created_date: cleanISODate(pickField(r, ["Created_Date", "Date", "created_date"], getTodayISO()))
             }))
             .filter((c) => c.name);
@@ -1723,7 +1728,7 @@
               const netRaw = round2(parseNumericValue(pickField(r, ["Net_Total", "Net_Invoiced_Value", "Net_Value", "Total_Amount", "Net_Payable", "Amount", "Total", "net_total"], 0), 0));
               const net = netRaw > 0 ? netRaw : Math.max(0, round2(gross - discount));
               const jobCost = round2(parseNumericValue(pickField(r, ["Job_Cost", "JobCost", "Internal_Cost", "Internal_Job_Cost", "Production_Cost", "Raw_Cost", "Cost", "job_cost"], 0), 0));
-              const costBreakdownRaw = String(pickField(r, ["Cost_Items", "Job_Cost_Items", "Cost_Details", "Internal_Cost_Details", "cost_items"], "")).trim();
+              const costBreakdownRaw = String(pickField(r, ["Cost_Items_JSON", "Cost_Items", "Job_Cost_Items", "Cost_Details", "Internal_Cost_Details", "cost_items"], "")).trim();
               return {
                 invoice_id: String(pickField(r, ["Invoice_ID", "Invoice_No", "Bill_No", "invoice_id"], "INV-" + (idx + 1))).trim(),
                 client_id: String(pickField(r, ["Client_ID", "Party_ID", "client_id"], "")).trim(),
@@ -1770,28 +1775,32 @@
             date: cleanISODate(pickField(r, ["Payment_Date", "Date", "date"], getTodayISO())),
             amount: round2(pickField(r, ["Amount_Paid", "Amount", "amount_paid", "amount"], 0)),
             mode: String(pickField(r, ["Payment_Mode", "Mode", "mode"], "UPI / Cash")).trim(),
-            note: String(pickField(r, ["Note", "Reference", "note"], "")).trim()
+            note: String(pickField(r, ["Reference_Note", "Note", "Reference", "note"], "")).trim()
           }));
         }
 
         if (Array.isArray(rawExpenses)) {
           state.expenses = rawExpenses.map((r, idx) => ({
-            expense_id: String(pickField(r, ["Expense_ID", "expense_id"], "EXP-" + (idx + 1))).trim(),
+            expense_id: String(pickField(r, ["Voucher_ID", "Expense_ID", "expense_id"], "EXP-" + (idx + 1))).trim(),
             date: cleanISODate(pickField(r, ["Date", "Expense_Date", "date"], getTodayISO())),
+            vendor_name: String(pickField(r, ["Vendor_Name", "vendor_name"], "")).trim(),
+            phone: String(pickField(r, ["Phone", "phone"], "")).trim(),
             category: String(pickField(r, ["Category", "category"], "Office Expense")).trim(),
-            description: String(pickField(r, ["Description", "Note", "description"], "")).trim(),
+            description: String(pickField(r, ["Item_Purchased", "Description", "Note", "description"], "")).trim(),
             mode: String(pickField(r, ["Mode", "Payment_Mode", "mode"], "Cash")).trim(),
             amount: round2(pickField(r, ["Amount", "amount"], 0))
           }));
         }
 
         if (Array.isArray(rawSeva)) {
-          state.sevaEntries = rawSeva.map((r, idx) => ({
-            seva_id: String(pickField(r, ["Seva_ID", "seva_id"], "SEVA-" + (idx + 1))).trim(),
-            date: cleanISODate(pickField(r, ["Date", "date"], getTodayISO())),
-            purpose: String(pickField(r, ["Purpose", "Description", "purpose"], "Seva Withdrawal")).trim(),
-            amount: round2(pickField(r, ["Amount", "amount"], 0))
-          }));
+          state.sevaEntries = rawSeva
+            .filter((r) => !/credit/i.test(String(pickField(r, ["Type"], "Withdrawal"))))
+            .map((r, idx) => ({
+              seva_id: String(pickField(r, ["Seva_ID", "seva_id"], "SEVA-" + (idx + 1))).trim(),
+              date: cleanISODate(pickField(r, ["Date", "date"], getTodayISO())),
+              purpose: String(pickField(r, ["Purpose", "Description", "purpose"], "Seva Withdrawal")).trim(),
+              amount: round2(pickField(r, ["Amount", "amount"], 0))
+            }));
         }
 
         saveCacheToLocal();
@@ -1803,18 +1812,193 @@
       }
     }
 
+    function buildExactSheetPayload(payload) {
+      if (!payload || typeof payload !== "object") return payload;
+      if (payload.action === "upsertClient" && payload.client) {
+        const c = payload.client;
+        return {
+          action: "upsertClient",
+          sheet: "Clients",
+          keyField: "Client_ID",
+          row: {
+            Client_ID: c.client_id,
+            Client_Name: c.name,
+            Phone: c.phone || "",
+            GSTIN_Address: c.address || "",
+            Opening_Bal: round2(c.opening_balance || 0),
+            Created_Date: c.created_date || getTodayISO(),
+            Party_Type: c.type || "Customer"
+          }
+        };
+      }
+      if (payload.action === "upsertInvoice" && payload.invoice) {
+        const i = payload.invoice;
+        const profit = round2(round2(i.net_total) - round2(i.job_cost));
+        const seva10 = round2(Math.max(0, profit) * 0.1);
+        const itemRows = (payload.items || []).map((it, idx) => ({
+          Invoice_ID: i.invoice_id,
+          Item_No: idx + 1,
+          Description: it.description || "",
+          Dimension: it.dimension || "",
+          Quantity: Number(it.qty) || 1,
+          Unit_Rate: round2(it.rate),
+          Total_Amount: round2(it.total)
+        }));
+        return {
+          action: "upsertInvoice",
+          sheet: "Invoice_Summary",
+          keyField: "Invoice_ID",
+          row: {
+            Invoice_ID: i.invoice_id,
+            Date: i.date || getTodayISO(),
+            Client_ID: i.client_id || "",
+            Client_Name: i.client_name || "",
+            Gross_Amount: round2(i.gross_total),
+            Discount_Amount: round2(i.discount),
+            GST_Amount: 0,
+            Net_Total: round2(i.net_total),
+            Work_Status: i.status || "Delivered / Completed",
+            Job_Cost: round2(i.job_cost),
+            Net_Profit: profit,
+            "Hanuman_Bank_10%": seva10,
+            Due_Date: i.due_date || "",
+            Notes: i.notes || "",
+            Terms: i.terms || "",
+            Cost_Items_JSON: i.cost_items_raw || ""
+          },
+          itemRows
+        };
+      }
+      if (payload.action === "addPayment" && payload.payment) {
+        const p = payload.payment;
+        return {
+          action: "addPayment",
+          sheet: "Payments",
+          keyField: "Payment_ID",
+          row: {
+            Payment_ID: p.payment_id,
+            Payment_Date: p.date || getTodayISO(),
+            Client_ID: p.client_id || "",
+            Client_Name: p.client_name || "",
+            Invoice_ID: p.invoice_id || "",
+            Amount_Paid: round2(p.amount),
+            Payment_Mode: p.mode || "Cash",
+            Reference_Note: p.note || ""
+          }
+        };
+      }
+      if (payload.action === "addExpense" && payload.expense) {
+        const e = payload.expense;
+        return {
+          action: "addExpense",
+          sheet: "Office_Expenses",
+          keyField: "Voucher_ID",
+          row: {
+            Voucher_ID: e.expense_id,
+            Date: e.date || getTodayISO(),
+            Vendor_Name: e.vendor_name || e.category || "",
+            Phone: e.phone || "",
+            Category: e.category || "Office Expense",
+            Item_Purchased: e.description || "",
+            Amount: round2(e.amount),
+            Mode: e.mode || "Cash"
+          }
+        };
+      }
+      if (payload.action === "addSevaSpend" && payload.seva) {
+        const s = payload.seva;
+        return {
+          action: "addSevaSpend",
+          sheet: "Hanuman_Bank",
+          keyField: "Seva_ID",
+          row: {
+            Seva_ID: s.seva_id,
+            Date: s.date || getTodayISO(),
+            Type: "Seva Withdrawal",
+            Reference_Invoice: "",
+            Purpose: s.purpose || "",
+            Amount: round2(s.amount)
+          }
+        };
+      }
+      return payload;
+    }
+
     async function pushToGoogleSheet(payload) {
       saveCacheToLocal();
+      const mapped = buildExactSheetPayload(payload);
       try {
         await fetch(DEFAULT_WEBHOOK_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(mapped)
         });
       } catch (e) {
         console.warn("Background cloud post warning:", e);
       }
+    }
+
+    function downloadFullExcelBackup() {
+      const m = computeOverallMetrics();
+      const lines = [];
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const addSection = (title, headers, rows) => {
+        lines.push(`=== ${title} ===`);
+        lines.push(headers.map(esc).join(","));
+        rows.forEach((r) => lines.push(r.map(esc).join(",")));
+        lines.push("");
+      };
+
+      addSection(
+        "SUMMARY_TOTALS",
+        ["Net_Billed", "Payments_Cleared", "Outstanding_Due", "Job_Cost", "Office_Expenses", "Net_Profit", "Hanuman_Bank_Balance"],
+        [[m.totalBilled, m.totalCleared, m.totalDue, m.totalJobCost, m.totalExpenses, m.netProfit, m.sevaBalance]]
+      );
+      addSection(
+        "Clients",
+        ["Client_ID", "Client_Name", "Phone", "GSTIN_Address", "Opening_Bal", "Created_Date", "Party_Type"],
+        state.clients.map((c) => [c.client_id, c.name, c.phone, c.address, c.opening_balance, c.created_date, c.type])
+      );
+      addSection(
+        "Invoice_Summary",
+        ["Invoice_ID", "Date", "Client_ID", "Client_Name", "Gross_Amount", "Discount_Amount", "Net_Total", "Work_Status", "Job_Cost", "Net_Profit", "Hanuman_Bank_10%", "Notes", "Terms"],
+        state.invoices.map((i) => {
+          const p = round2(round2(i.net_total) - round2(i.job_cost));
+          return [i.invoice_id, i.date, i.client_id, i.client_name, i.gross_total, i.discount, i.net_total, i.status, i.job_cost, p, round2(Math.max(0, p) * 0.1), i.notes, i.terms];
+        })
+      );
+      addSection(
+        "Invoice_Items",
+        ["Invoice_ID", "Description", "Dimension", "Quantity", "Unit_Rate", "Total_Amount"],
+        state.invoiceItems.map((it) => [it.invoice_id, it.description, it.dimension, it.qty, it.rate, it.total])
+      );
+      addSection(
+        "Payments",
+        ["Payment_ID", "Payment_Date", "Client_ID", "Client_Name", "Invoice_ID", "Amount_Paid", "Payment_Mode", "Reference_Note"],
+        state.payments.map((p) => [p.payment_id, p.date, p.client_id, p.client_name, p.invoice_id, p.amount, p.mode, p.note])
+      );
+      addSection(
+        "Office_Expenses",
+        ["Voucher_ID", "Date", "Vendor_Name", "Category", "Item_Purchased", "Amount", "Mode"],
+        state.expenses.map((e) => [e.expense_id, e.date, e.vendor_name || e.category, e.category, e.description, e.amount, e.mode])
+      );
+      addSection(
+        "Hanuman_Bank",
+        ["Seva_ID", "Date", "Purpose", "Amount"],
+        state.sevaEntries.map((s) => [s.seva_id, s.date, s.purpose, s.amount])
+      );
+
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `CoolArt_Full_Backup_${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Full Excel/CSV Backup Downloaded");
     }
 
     /* ---------- Client & Invoice Lookup Helpers ---------- */
