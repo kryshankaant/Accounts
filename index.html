@@ -1433,8 +1433,8 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toastBanner" class="fixed bottom-14 right-4 z-[90] hidden px-4 py-2.5 rounded-xl bg-[#0f2454] text-white text-xs font-medium shadow-xl"></div>
+  <!-- Rich Modern Snackbar / Action Toast Stack (Matches Screenshot Style) -->
+  <div id="toastStackContainer" class="fixed bottom-14 right-3 sm:right-5 left-3 sm:left-auto z-[95] flex flex-col gap-2.5 items-stretch sm:items-end pointer-events-none"></div>
 
   <!-- ==================== CORE APPLICATION LOGIC ==================== -->
   <script>
@@ -1510,13 +1510,112 @@
         .replace(/"/g, "&quot;");
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toastBanner");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    /**
+     * Rich Modern Snackbar Popup (Exact Screenshot Style with Circular Checkmark,
+     * Title + Subtitle, Optional Action Pill Button, Close X, & Color-Coded Themes)
+     */
+    const TOAST_THEMES = {
+      emerald: {
+        bg: "bg-[#117a37]",
+        border: "border-emerald-400/30",
+        iconRing: "border-white/80 text-white",
+        sub: "text-emerald-100",
+        pill: "bg-white/20 hover:bg-white/30 text-white"
+      },
+      navy: {
+        bg: "bg-[#0f2454]",
+        border: "border-blue-400/30",
+        iconRing: "border-sky-300 text-sky-200",
+        sub: "text-blue-200",
+        pill: "bg-white/15 hover:bg-white/25 text-white"
+      },
+      amber: {
+        bg: "bg-[#b45309]",
+        border: "border-amber-300/40",
+        iconRing: "border-amber-200 text-amber-100",
+        sub: "text-amber-100",
+        pill: "bg-white/20 hover:bg-white/30 text-white"
+      },
+      rose: {
+        bg: "bg-[#be123c]",
+        border: "border-rose-300/40",
+        iconRing: "border-rose-200 text-rose-100",
+        sub: "text-rose-100",
+        pill: "bg-white/20 hover:bg-white/30 text-white"
+      },
+      teal: {
+        bg: "bg-[#0f766e]",
+        border: "border-teal-300/40",
+        iconRing: "border-teal-200 text-teal-100",
+        sub: "text-teal-100",
+        pill: "bg-white/20 hover:bg-white/30 text-white"
+      }
+    };
+
+    function showToast(titleOrMsg, opts = {}) {
+      const container = document.getElementById("toastStackContainer");
+      if (!container) return;
+
+      const themeKey = opts.theme || "navy";
+      const t = TOAST_THEMES[themeKey] || TOAST_THEMES.navy;
+      const subtitle = opts.subtitle || "";
+      const actionLabel = opts.actionLabel || "";
+      const onAction = typeof opts.onAction === "function" ? opts.onAction : null;
+      const duration = opts.duration || 4200;
+
+      const card = document.createElement("div");
+      card.className = `pointer-events-auto w-full sm:w-[370px] ${t.bg} border ${t.border} text-white rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 transform translate-y-2 opacity-0 transition-all duration-200`;
+
+      const iconSvg =
+        opts.icon === "alert"
+          ? `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01M12 3a9 9 0 110 18 9 9 0 010-18z" />`
+          : `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />`;
+
+      card.innerHTML = `
+        <div class="shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${t.iconRing}">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">${iconSvg}</svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-[13px] font-bold leading-snug tracking-tight truncate">${escapeHtml(titleOrMsg)}</div>
+          ${subtitle ? `<div class="text-[11px] ${t.sub} leading-tight mt-0.5 truncate">${escapeHtml(subtitle)}</div>` : ""}
+        </div>
+        ${
+          actionLabel
+            ? `<button type="button" data-toast-action class="shrink-0 px-3 py-1 rounded-full ${t.pill} text-[11px] font-semibold transition">${escapeHtml(actionLabel)}</button>`
+            : ""
+        }
+        <button type="button" data-toast-close aria-label="Close" class="shrink-0 p-1 rounded-full hover:bg-white/15 text-white/85 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      `;
+
+      const dismiss = () => {
+        card.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => card.remove(), 200);
+      };
+
+      const closeBtn = card.querySelector("[data-toast-close]");
+      if (closeBtn) closeBtn.addEventListener("click", dismiss);
+
+      const actBtn = card.querySelector("[data-toast-action]");
+      if (actBtn && onAction) {
+        actBtn.addEventListener("click", () => {
+          onAction();
+          dismiss();
+        });
+      }
+
+      // Keep at most 3 stacked snackbars
+      while (container.children.length >= 3) {
+        container.removeChild(container.firstChild);
+      }
+
+      container.appendChild(card);
+      requestAnimationFrame(() => {
+        card.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(dismiss, duration);
     }
 
     /* ---------- Security PIN Lock (PIN: 2026) ---------- */
@@ -1540,6 +1639,12 @@
         document.getElementById("securityLockOverlay").classList.add("hidden");
         if (err) err.classList.add("hidden");
         input.value = "";
+        showToast("Workspace Unlocked", {
+          theme: "emerald",
+          subtitle: "CoolArt® Cloud Ledger is active & ready",
+          actionLabel: "New Bill",
+          onAction: () => openNewInvoiceStudio()
+        });
       } else {
         if (err) err.classList.remove("hidden");
         input.value = "";
@@ -1805,7 +1910,12 @@
 
         saveCacheToLocal();
         renderAllViews();
-        if (showNotify) showToast("Cloud ledger updated");
+        if (showNotify) {
+          showToast("Cloud Ledger Synced", {
+            theme: "teal",
+            subtitle: `${state.clients.length} Parties • ${state.invoices.length} Bills up to date`
+          });
+        }
       } catch (err) {
         console.warn("Cloud fetch fallback to local cache:", err);
         renderAllViews();
@@ -1998,7 +2108,10 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("Full Excel/CSV Backup Downloaded");
+      showToast("Full Excel Backup Saved", {
+        theme: "teal",
+        subtitle: `CoolArt_Full_Backup_${getTodayISO()}.csv downloaded`
+      });
     }
 
     /* ---------- Client & Invoice Lookup Helpers ---------- */
@@ -2557,7 +2670,11 @@
     function saveClientFromModal(createAnother = false) {
       const name = document.getElementById("clientNameInput").value.trim();
       if (!name) {
-        showToast("Please enter Party Name");
+        showToast("Party Name Required", {
+          theme: "rose",
+          icon: "alert",
+          subtitle: "Please enter the client or business name first"
+        });
         return;
       }
       const editId = document.getElementById("editClientIdInput").value.trim();
@@ -2567,6 +2684,7 @@
       const address = document.getElementById("clientAddressInput").value.trim();
       const createdDate = document.getElementById("clientCreatedDateInput").value || getTodayISO();
 
+      let savedClientId = editId;
       if (editId) {
         const idx = state.clients.findIndex((c) => c.client_id === editId);
         if (idx >= 0) {
@@ -2583,13 +2701,19 @@
           address,
           created_date: createdDate
         };
+        savedClientId = newClient.client_id;
         state.clients.unshift(newClient);
         state.selectedPartyId = newClient.client_id;
         pushToGoogleSheet({ action: "upsertClient", client: newClient });
       }
 
       renderAllViews();
-      showToast("Party saved successfully");
+      showToast(editId ? "Party Details Updated" : "New Party Saved", {
+        theme: "navy",
+        subtitle: `${name}${phone ? " • " + phone : ""}`,
+        actionLabel: "+ Bill",
+        onAction: () => openNewInvoiceStudio(savedClientId)
+      });
       if (createAnother) {
         openClientModal("");
       } else {
@@ -2705,7 +2829,11 @@
       const targetKey = String(invoiceId || "").trim().toLowerCase();
       const inv = state.invoices.find((i) => String(i.invoice_id || "").trim().toLowerCase() === targetKey);
       if (!inv) {
-        showToast("Invoice record not found");
+        showToast("Invoice Not Found", {
+          theme: "rose",
+          icon: "alert",
+          subtitle: "Could not locate that invoice record"
+        });
         return;
       }
 
@@ -2840,6 +2968,11 @@
     function addStudioItemRow() {
       state.studioItems.push({ description: "", dimension: "", qty: 1, rate: 0, total: 0 });
       renderStudioItems();
+      showToast("New Item Row Added", {
+        theme: "teal",
+        subtitle: `Row #${state.studioItems.length} ready for entry`,
+        duration: 2200
+      });
     }
 
     function removeStudioItemRow(idx) {
@@ -2973,6 +3106,11 @@
     function applyTermsPreset(key) {
       document.getElementById("invTermsInput").value = TERMS_PRESETS[key] || "";
       syncStudioHeaderMirrors();
+      showToast(key === "photography" ? "Photography Terms Applied" : "Printing Terms Applied", {
+        theme: "navy",
+        subtitle: "Attached to bottom of A4 invoice",
+        duration: 2400
+      });
     }
 
     function clearTermsPreset() {
@@ -2992,7 +3130,13 @@
           .reduce((s, p) => s + round2(p.amount), 0)
       );
       if (checked) {
-        document.getElementById("invSpotPaidInput").value = Math.max(0, round2(net - priorReceipts));
+        const rem = Math.max(0, round2(net - priorReceipts));
+        document.getElementById("invSpotPaidInput").value = rem;
+        showToast("Full Balance Marked Cleared", {
+          theme: "emerald",
+          subtitle: `${formatINR(rem)} added as spot receipt`,
+          duration: 2500
+        });
       } else {
         document.getElementById("invSpotPaidInput").value = 0;
       }
@@ -3070,17 +3214,27 @@
 
     function printStudioInvoiceA4() {
       const prevMode = state.studioMode;
+      const invId = document.getElementById("invIdInput")?.value || "Invoice";
       setStudioMode("preview");
+      showToast(`Preparing ${invId} for A4 PDF`, {
+        theme: "teal",
+        subtitle: "Select 'Save as PDF' in print dialog",
+        duration: 2600
+      });
       setTimeout(() => {
         window.print();
         setStudioMode(prevMode);
-      }, 120);
+      }, 150);
     }
 
     function saveInvoiceFromStudio(createAnother = false) {
       const cid = document.getElementById("invClientSelect").value;
       if (!cid) {
-        showToast("Please select a Party / Client first");
+        showToast("Select a Party First", {
+          theme: "rose",
+          icon: "alert",
+          subtitle: "Choose a client before saving the invoice"
+        });
         return;
       }
       const client = state.clients.find((c) => c.client_id === cid);
@@ -3095,6 +3249,7 @@
       const notes = document.getElementById("invNotesInput").value.trim();
       const terms = document.getElementById("invTermsInput").value.trim();
       const cleanCostItems = state.internalCostItems.filter((c) => c.label.trim() || c.cost > 0);
+      const isEdit = Boolean(state.studioEditInvoiceId);
 
       const invoiceRecord = {
         invoice_id: invId,
@@ -3150,7 +3305,12 @@
 
       pushToGoogleSheet({ action: "upsertInvoice", invoice: invoiceRecord, items: cleanItems });
       renderAllViews();
-      showToast(`Invoice ${invId} saved`);
+      showToast(isEdit ? `Invoice ${invId} Updated` : `Invoice ${invId} Saved`, {
+        theme: "navy",
+        subtitle: `${client ? client.name : "Client"} • Net ${formatINR(net)}`,
+        actionLabel: "View A4",
+        onAction: () => openInvoiceById(invId, "preview")
+      });
 
       if (createAnother) {
         openNewInvoiceStudio(cid);
@@ -3214,10 +3374,15 @@
       const cid = document.getElementById("payClientSelect").value;
       const amount = round2(document.getElementById("payAmountInput").value);
       if (!cid || amount <= 0) {
-        showToast("Select party and enter valid amount");
+        showToast("Enter Valid Payment Details", {
+          theme: "rose",
+          icon: "alert",
+          subtitle: "Select a party and enter amount greater than ₹0"
+        });
         return;
       }
       const client = state.clients.find((c) => c.client_id === cid);
+      const mode = document.getElementById("payModeInput").value;
       const payRec = {
         payment_id: "PAY-" + Date.now().toString().slice(-6),
         client_id: cid,
@@ -3225,13 +3390,18 @@
         invoice_id: document.getElementById("payInvoiceSelect").value,
         date: document.getElementById("payDateInput").value || getTodayISO(),
         amount,
-        mode: document.getElementById("payModeInput").value,
+        mode,
         note: document.getElementById("payNoteInput").value.trim()
       };
       state.payments.unshift(payRec);
       pushToGoogleSheet({ action: "addPayment", payment: payRec });
       renderAllViews();
-      showToast("Payment receipt recorded");
+      showToast(`Payment ${formatINR(amount)} Received`, {
+        theme: "emerald",
+        subtitle: `From ${client ? client.name : "Party"} via ${mode}`,
+        actionLabel: "Statement",
+        onAction: () => openClientStatement(cid)
+      });
       switchView("dashboard");
     }
 
@@ -3247,7 +3417,11 @@
       const vendor = document.getElementById("payOutVendorInput").value.trim();
       const amount = round2(document.getElementById("payOutAmountInput").value);
       if (!vendor || amount <= 0) {
-        showToast("Enter vendor name and amount");
+        showToast("Vendor & Amount Required", {
+          theme: "rose",
+          icon: "alert",
+          subtitle: "Enter vendor name and paid amount"
+        });
         return;
       }
       const expRec = {
@@ -3261,7 +3435,10 @@
       state.expenses.unshift(expRec);
       pushToGoogleSheet({ action: "addExpense", expense: expRec });
       renderAllViews();
-      showToast("Payment Out saved");
+      showToast(`Payment Out ${formatINR(amount)} Saved`, {
+        theme: "rose",
+        subtitle: `Paid to ${vendor} • Synced to Sheet`
+      });
       switchView("expenses");
     }
 
@@ -3441,7 +3618,11 @@
     function saveExpenseFromModal() {
       const total = round2(state.expenseFormItems.reduce((s, r) => s + round2(r.amount), 0));
       if (total <= 0) {
-        showToast("Enter at least one expense item amount");
+        showToast("Expense Amount Required", {
+          theme: "rose",
+          icon: "alert",
+          subtitle: "Enter at least one expense item amount"
+        });
         return;
       }
       const itemsSummary = state.expenseFormItems
@@ -3449,10 +3630,11 @@
         .map((r) => r.name.trim())
         .join(", ");
       const note = document.getElementById("expNoteInput").value.trim();
+      const cat = document.getElementById("expCategoryInput").value;
       const expRec = {
         expense_id: "EXP-" + Date.now().toString().slice(-5),
         date: document.getElementById("expDateInput").value || getTodayISO(),
-        category: document.getElementById("expCategoryInput").value,
+        category: cat,
         description: [itemsSummary, note].filter(Boolean).join(" • ") || "Office Expense",
         mode: document.getElementById("expModeInput").value,
         amount: total
@@ -3460,7 +3642,10 @@
       state.expenses.unshift(expRec);
       pushToGoogleSheet({ action: "addExpense", expense: expRec });
       renderAllViews();
-      showToast("Expense saved");
+      showToast(`Expense ${formatINR(total)} Recorded`, {
+        theme: "rose",
+        subtitle: `${cat} • Synced to Office_Expenses`
+      });
       switchView("expenses");
     }
 
@@ -3542,7 +3727,11 @@
       const purpose = document.getElementById("sevaPurposeInput").value.trim();
       const amount = round2(document.getElementById("sevaAmountInput").value);
       if (!purpose || amount <= 0) {
-        showToast("Enter seva purpose and amount");
+        showToast("Seva Details Required", {
+          theme: "rose",
+          icon: "alert",
+          subtitle: "Enter seva purpose and withdrawal amount"
+        });
         return;
       }
       const entry = {
@@ -3556,7 +3745,12 @@
       closeSevaSpendModal();
       renderAllViews();
       renderHanumanBankView();
-      showToast("Seva withdrawal recorded");
+      showToast(`Hanuman Ji Seva ${formatINR(amount)} Recorded`, {
+        theme: "amber",
+        subtitle: `${purpose} • Synced to Hanuman_Bank`,
+        actionLabel: "Bank",
+        onAction: () => switchView("hanumanBank")
+      });
     }
 
     /* ---------- Sidebar Shining Silver Digital Clock (At Very Bottom) ---------- */
