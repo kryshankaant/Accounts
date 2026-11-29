@@ -831,14 +831,6 @@
           </div>
         </div>
 
-        <!-- INVOICE PAPER SHEET (CLASSIC COOLART COMMERCIAL HEADER + A4 PRINT/PDF READY) -->
-        <div id="studioA4SheetWrapper" class="a4-paper-frame rounded-2xl border border-slate-200/90 shadow-md p-5 sm:p-8 print-sheet">
-          <div class="space-y-5 text-xs text-slate-800">
-
-            <!-- 1. Classic CoolArt® Commercial Accounts Division Header (Navy Blue Theme) -->
-            <div class="flex flex-col sm:flex-row justify-between items-start gap-4 pb-4 border-b-2 border-[#0f2454]">
-              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
-                <div class="px-3 py-2 rounded-xl bg-slate-50 border border-blue-200/90 flex items-center justify-center shrink-0">
         <!-- INVOICE PAPER SHEET (EXACT COOLART DARK BANNER HEADER + A4 PRINT/PDF READY) -->
         <div id="studioA4SheetWrapper" class="a4-paper-frame rounded-2xl border border-slate-200/90 shadow-md overflow-hidden print-sheet">
           <!-- 1. Exact Matching Dark Midnight Navy Invoice Banner Header -->
@@ -2578,8 +2570,9 @@
       }
 
       // Restore full Internal Office Margin & Job Cost history
-      const existingJobCost = round2(inv.job_cost || 0);
-      document.getElementById("invJobCostInput").value = existingJobCost;
+      const existingJobCost = round2(parseNumericValue(inv.job_cost, 0));
+      const jobCostEl = document.getElementById("invJobCostInput");
+      if (jobCostEl) jobCostEl.value = existingJobCost;
 
       if (inv.cost_items_raw) {
         try {
@@ -2592,19 +2585,19 @@
           } else {
             state.internalCostItems =
               existingJobCost > 0
-                ? [{ label: "Recorded Job & Material Cost", cost: existingJobCost }]
+                ? [{ label: "Sheet Recorded Job Cost", cost: existingJobCost }]
                 : [{ label: "", cost: 0 }];
           }
         } catch (e) {
           state.internalCostItems =
             existingJobCost > 0
-              ? [{ label: inv.cost_items_raw || "Recorded Job & Material Cost", cost: existingJobCost }]
+              ? [{ label: inv.cost_items_raw || "Sheet Recorded Job Cost", cost: existingJobCost }]
               : [{ label: "", cost: 0 }];
         }
       } else {
         state.internalCostItems =
           existingJobCost > 0
-            ? [{ label: "Recorded Job & Material Cost", cost: existingJobCost }]
+            ? [{ label: "Sheet Recorded Job Cost", cost: existingJobCost }]
             : [{ label: "", cost: 0 }];
       }
 
