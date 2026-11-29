@@ -78,9 +78,9 @@
 
     /* Security PIN Lock Screen Architectural Navy Pattern */
     .login-lock-pattern {
-      background-color: #0a1938;
+      background-color: #0b1528;
       background-image:
-        radial-gradient(circle at 50% 24%, rgba(79, 70, 229, 0.28) 0%, transparent 56%),
+        radial-gradient(circle at 50% 24%, rgba(30, 58, 138, 0.35) 0%, transparent 56%),
         radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
@@ -173,19 +173,19 @@
 
   <!-- ==================== SECURITY PIN LOCK OVERLAY (PIN: 2026) ==================== -->
   <div id="securityLockOverlay" class="fixed inset-0 z-[100] login-lock-pattern flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-[#0f2454]/95 backdrop-blur-md border border-blue-800/80 rounded-3xl p-6 text-center shadow-2xl">
-      <div class="w-20 h-20 mx-auto rounded-2xl bg-[#132c66] border border-blue-700/70 p-2.5 flex items-center justify-center shadow-lg">
-        <img src="fevicon.png" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0f2454/ffffff?text=C';" alt="CoolArt" class="w-full h-full object-contain rounded-xl" />
+    <div class="w-full max-w-xs bg-[#0b1528]/95 backdrop-blur-md border border-slate-700/80 rounded-3xl p-6 text-center shadow-2xl">
+      <div class="w-20 h-20 mx-auto rounded-2xl bg-[#111f3b] border border-slate-700/80 p-2.5 flex items-center justify-center shadow-lg">
+        <img src="fevicon.png" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0b1528/ffffff?text=C';" alt="CoolArt" class="w-full h-full object-contain rounded-xl" />
       </div>
       <h1 class="mt-4 text-lg font-semibold text-white tracking-tight">CoolArt®</h1>
-      <p class="text-[11px] text-blue-200 mt-0.5">Enterprise Commercial Billing • Cloud Ledger</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">Enterprise Commercial Billing • Cloud Ledger</p>
       <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-medium mt-2.5">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         PROTECTED WORKSPACE
       </div>
 
       <form onsubmit="unlockWorkspace(event)" class="mt-5 space-y-2.5">
-        <label class="block text-[10px] uppercase tracking-wider font-medium text-blue-200">Enter Security PIN</label>
+        <label class="block text-[10px] uppercase tracking-wider font-medium text-slate-300">Enter Security PIN</label>
         <input
           type="password"
           id="securityPinInput"
@@ -193,12 +193,12 @@
           maxlength="8"
           placeholder="••••"
           autocomplete="off"
-          class="w-full px-3 py-2 rounded-xl bg-[#0a1938]/90 border border-blue-700 text-center text-white text-base font-semibold tracking-[0.35em] focus:outline-none focus:border-indigo-400"
+          class="w-full px-3 py-2 rounded-xl bg-[#070e1c]/90 border border-slate-700 text-center text-white text-base font-semibold tracking-[0.35em] focus:outline-none focus:border-emerald-400"
         />
         <p id="securityPinError" class="text-[11px] text-rose-300 font-medium hidden">Incorrect PIN. Try again.</p>
         <button
           type="submit"
-          class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold tracking-wide transition shadow-md"
+          class="w-full py-2.5 rounded-xl bg-[#0b1528] hover:bg-[#132342] border border-slate-600 text-white text-xs font-semibold tracking-wide transition shadow-md"
         >
           Unlock Cloud Ledger
         </button>
@@ -214,16 +214,16 @@
   <!-- Mobile Drawer Backdrop -->
   <div id="mobileSidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-[#0a1938]/60 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
 
-  <!-- ==================== FIXED LEFT SIDEBAR (DEEP NAVY BLUE THEME) ==================== -->
-  <aside id="appSidebar" class="fixed inset-y-0 left-0 z-50 w-[260px] bg-[#0f2454] text-blue-100 flex flex-col border-r border-blue-900/80 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+  <!-- ==================== FIXED LEFT SIDEBAR (MIDNIGHT NAVY THEME MATCHING INVOICE HEADER) ==================== -->
+  <aside id="appSidebar" class="fixed inset-y-0 left-0 z-50 w-[260px] bg-[#0b1528] text-slate-200 flex flex-col border-r border-slate-800/90 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
     <!-- Top Brand Block -->
-    <div class="px-4 pt-5 pb-4 text-center border-b border-blue-900/80">
-      <div class="w-20 h-20 mx-auto rounded-2xl bg-[#142e69] border border-blue-700/70 p-2.5 flex items-center justify-center shadow-md">
-        <img src="fevicon.png" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0f2454/ffffff?text=C';" alt="CoolArt" class="w-full h-full object-contain rounded-xl" />
+    <div class="px-4 pt-5 pb-4 text-center border-b border-slate-800/90">
+      <div class="w-20 h-20 mx-auto rounded-2xl bg-[#111f3b] border border-slate-700/80 p-2.5 flex items-center justify-center shadow-md">
+        <img src="fevicon.png" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0b1528/ffffff?text=C';" alt="CoolArt" class="w-full h-full object-contain rounded-xl" />
       </div>
       <div class="mt-2.5 text-base font-semibold text-white tracking-tight">CoolArt®</div>
-      <div class="text-[11px] text-blue-100">Enterprise Commercial Billing</div>
-      <div class="text-[10px] text-blue-300">Cloud Ledger</div>
+      <div class="text-[11px] text-slate-200">Enterprise Commercial Billing</div>
+      <div class="text-[10px] text-slate-400">Cloud Ledger</div>
       <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-medium tracking-wider">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         LIVE LEDGER
@@ -341,13 +341,13 @@
     </div>
 
     <!-- Sidebar Very Bottom: Shining Silver Digital Clock Card + Build Version -->
-    <div class="p-3 border-t border-blue-900/80 bg-[#0b1b40] space-y-2">
-      <div class="rounded-2xl bg-gradient-to-b from-[#152f6b] to-[#0d1f49] border border-blue-700/60 p-3 text-center shadow-inner">
+    <div class="p-3 border-t border-slate-800/90 bg-[#08101f] space-y-2">
+      <div class="rounded-2xl bg-gradient-to-b from-[#122242] to-[#0b1528] border border-slate-700/70 p-3 text-center shadow-inner">
         <div id="sbDigitalClockTime" class="silver-digital-clock text-lg font-bold tracking-wider">12:00:00 PM</div>
-        <div id="sbDigitalClockDayDate" class="text-[10px] font-normal text-blue-200 mt-0.5">Sunday • 29-11-2026</div>
+        <div id="sbDigitalClockDayDate" class="text-[10px] font-normal text-slate-300 mt-0.5">Sunday • 29-11-2026</div>
       </div>
-      <div class="text-center text-[10px] text-blue-300/75">
-        Build v10.7 Final • Updated 29-11-2026
+      <div class="text-center text-[10px] text-slate-400">
+        Build v10.9 Final • Updated 29-11-2026
       </div>
     </div>
   </aside>
@@ -355,8 +355,8 @@
   <!-- ==================== MAIN CONTENT SHELL ==================== -->
   <div id="mainShell" class="flex-1 flex flex-col min-h-screen lg:ml-[260px] pb-12 w-full">
 
-    <!-- Top Deep Navy Brand Header -->
-    <header id="topBrandHeader" class="sticky top-0 z-30 bg-[#0f2454] border-b border-blue-900/90 text-white">
+    <!-- Top Midnight Navy Brand Header -->
+    <header id="topBrandHeader" class="sticky top-0 z-30 bg-[#0b1528] border-b border-slate-800/90 text-white">
       <div class="max-w-[1260px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <!-- Left: Mobile 3-Line Hamburger Icon + White CoolArt® Logo -->
         <div class="flex items-center gap-3">
@@ -364,7 +364,7 @@
             type="button"
             onclick="openMobileSidebar()"
             aria-label="Open Menu"
-            class="lg:hidden p-2 -ml-1 rounded-xl bg-blue-900/80 hover:bg-blue-800 text-white border border-blue-700/80 transition"
+            class="lg:hidden p-2 -ml-1 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700/80 transition"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -385,7 +385,7 @@
             type="button"
             onclick="lockWorkspace()"
             title="Lock Workspace"
-            class="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-blue-900/90 hover:bg-blue-800 border border-blue-700 text-blue-100 text-[11px] font-medium transition flex items-center gap-1.5"
+            class="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 text-[11px] font-medium transition flex items-center gap-1.5"
           >
             <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -428,13 +428,13 @@
           </div>
 
           <!-- Zone B: Half Card Image (50%) + Half Card Left-Aligned Text (50%) -->
-          <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50/95 via-orange-50/70 to-yellow-50/95 border border-amber-200/90 shadow-sm flex items-stretch min-h-[116px]">
-            <div class="w-1/2 bg-white/85 border-r border-amber-200/70 p-2 flex items-center justify-center">
+          <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50/95 via-orange-50/70 to-yellow-50/95 border border-amber-200/90 shadow-sm flex items-stretch min-h-[112px]">
+            <div class="w-1/2 bg-white border-r border-amber-200/70 p-2 flex items-center justify-center overflow-hidden">
               <img
                 src="lord shri vishnu ji mata laxmi ji.png"
                 onerror="handleLaxmiNarayanFallback(this)"
                 alt="Lord Shri Vishnu Ji & Mata Laxmi Ji"
-                class="w-full h-24 object-contain"
+                class="w-full h-24 object-contain rounded-xl"
               />
             </div>
             <div class="w-1/2 p-3 flex flex-col justify-center text-left">
@@ -445,14 +445,14 @@
             </div>
           </div>
 
-          <!-- Zone C: Half Card Hanuman Ji Image (50%) + Half Card Left-Aligned Text (50%) -->
-          <div onclick="switchView('hanumanBank')" class="cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-br from-amber-100/80 via-yellow-50/90 to-orange-50/80 border border-amber-300/80 shadow-sm hover:shadow-md transition flex items-stretch min-h-[116px]">
-            <div class="w-1/2 bg-amber-50/90 border-r border-amber-200/80 p-2 flex items-center justify-center">
+          <!-- Zone C: Half Card Hanuman Ji Image (50% Full Frame) + Half Card Left-Aligned Text (50%) -->
+          <div onclick="switchView('hanumanBank')" class="cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-br from-amber-100/80 via-yellow-50/90 to-orange-50/80 border border-amber-300/80 shadow-sm hover:shadow-md transition flex items-stretch min-h-[112px]">
+            <div class="w-1/2 bg-amber-50 border-r border-amber-200/80 overflow-hidden flex items-center justify-center">
               <img
                 src="hanumanji.png"
                 onerror="handleHanumanImgFallback(this)"
                 alt="Hanuman Ji"
-                class="w-full h-24 object-contain"
+                class="w-full h-full max-h-[116px] object-cover"
               />
             </div>
             <div class="w-1/2 p-3 flex flex-col justify-center text-left min-w-0">
@@ -819,8 +819,8 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button type="button" onclick="printStudioInvoiceA4()" class="px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-xs font-medium text-[#0f2454]">
-              Print / PDF
+            <button type="button" onclick="printStudioInvoiceA4()" class="px-3.5 py-1.5 rounded-xl border border-blue-200 bg-blue-50/80 hover:bg-blue-100 text-xs font-semibold text-[#0f2454]">
+              Download / Print A4 PDF
             </button>
             <button type="button" onclick="saveInvoiceFromStudio(true)" class="studio-edit-field hidden sm:inline-flex px-3.5 py-1.5 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-100 text-[#0f2454] text-xs font-medium">
               Save &amp; New
@@ -831,110 +831,106 @@
           </div>
         </div>
 
-        <!-- INVOICE PAPER SHEET (USED FOR VIEW, EDIT & PRINT/PDF) -->
+        <!-- INVOICE PAPER SHEET (CLASSIC COOLART COMMERCIAL HEADER + A4 PRINT/PDF READY) -->
         <div id="studioA4SheetWrapper" class="a4-paper-frame rounded-2xl border border-slate-200/90 shadow-md p-5 sm:p-8 print-sheet">
           <div class="space-y-5 text-xs text-slate-800">
 
-            <!-- 1. Separated CoolArt® Brand Header (Navy Blue Accent) -->
+            <!-- 1. Classic CoolArt® Commercial Accounts Division Header (Navy Blue Theme) -->
             <div class="flex flex-col sm:flex-row justify-between items-start gap-4 pb-4 border-b-2 border-[#0f2454]">
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
-                <!-- Separated Logo Frame -->
-                <div class="px-3 py-2 rounded-xl bg-slate-50 border border-blue-200/80 flex items-center justify-center shrink-0">
-                  <img
-                    src="cool art logo_2.png"
-                    onerror="this.onerror=null;this.src='cool art logo.png';"
-                    alt="CoolArt®"
-                    class="h-9 sm:h-10 object-contain"
-                  />
+                <div class="px-3 py-2 rounded-xl bg-slate-50 border border-blue-200/90 flex items-center justify-center shrink-0">
+        <!-- INVOICE PAPER SHEET (EXACT COOLART DARK BANNER HEADER + A4 PRINT/PDF READY) -->
+        <div id="studioA4SheetWrapper" class="a4-paper-frame rounded-2xl border border-slate-200/90 shadow-md overflow-hidden print-sheet">
+          <!-- 1. Exact Matching Dark Midnight Navy Invoice Banner Header -->
+          <div class="bg-[#0b1528] text-white px-5 sm:px-7 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <img
+                src="cool-art-logo white.png"
+                onerror="this.onerror=null;this.src='cool-art-logo.png';"
+                alt="CoolArt®"
+                class="h-7 sm:h-8 object-contain shrink-0"
+              />
+              <div class="w-px h-9 bg-slate-700 shrink-0"></div>
+              <div>
+                <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+                  COMMERCIAL ACCOUNTS DIVISION
                 </div>
-
-                <!-- Vertical Divider -->
-                <div class="hidden sm:block w-px h-14 bg-blue-200"></div>
-
-                <!-- Separated Brand Title + Punchline ("You Think, We Make") + Services + Address -->
-                <div class="space-y-1">
-                  <div class="flex flex-wrap items-baseline gap-2">
-                    <span class="text-base sm:text-lg font-bold tracking-tight text-[#0f2454]">CoolArt®</span>
-                    <span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-semibold tracking-wide text-[#0f2454]">
-                      You Think, We Make
-                    </span>
-                  </div>
-                  <div class="text-[11px] font-medium text-slate-700">
-                    Commercial Printing • Branding • Signage • Photography
-                  </div>
-                  <div class="text-[10.5px] text-slate-500">
-                    Main Market, Nahal, Atrauli, Dist. Aligarh (U.P.) • Mob: +91 9458614610
-                  </div>
-                </div>
-              </div>
-
-              <!-- Top Right INVOICE Title, Invoice No & Balance Due Badge -->
-              <div class="sm:text-right shrink-0">
-                <div class="text-2xl font-bold tracking-tight text-[#0f2454]">INVOICE</div>
-                <div class="mt-0.5 flex sm:justify-end items-center gap-1 font-semibold text-[#0f2454]">
-                  <span>#</span>
-                  <input
-                    type="text"
-                    id="invIdInput"
-                    oninput="syncStudioHeaderMirrors()"
-                    class="studio-edit-field w-32 sm:text-right px-2 py-0.5 rounded-lg border border-blue-200 bg-blue-50/40 font-semibold text-[#0f2454] focus:outline-none focus:border-[#0f2454]"
-                  />
-                  <span id="invIdCleanMirror" class="studio-clean-field hidden font-semibold text-[#0f2454]">INV-2026-001</span>
-                </div>
-                <div class="mt-2 inline-block px-3 py-1.5 rounded-xl bg-blue-50/80 border border-blue-200">
-                  <div class="text-[9.5px] uppercase font-semibold text-[#0f2454]/75">Balance Due</div>
-                  <div id="a4TopBalanceDueDisplay" class="text-base font-bold text-[#0f2454] tabular-nums">₹0.00</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">
+                  Branding • Signage • Large-Format Fabrication
                 </div>
               </div>
             </div>
 
-            <!-- 2. Bill To & Invoice Metadata -->
+            <div class="sm:text-right shrink-0">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-800/90 border border-slate-700 text-emerald-300 text-[9.5px] font-bold uppercase tracking-wider">
+                COMMERCIAL INVOICE
+              </span>
+              <div class="mt-1 flex sm:justify-end items-center gap-1 text-base sm:text-lg font-bold text-white tracking-tight">
+                <input
+                  type="text"
+                  id="invIdInput"
+                  oninput="syncStudioHeaderMirrors()"
+                  class="studio-edit-field w-36 sm:text-right px-2 py-0.5 rounded-lg border border-slate-600 bg-slate-800/90 font-bold text-white focus:outline-none focus:border-emerald-400"
+                />
+                <span id="invIdCleanMirror" class="studio-clean-field hidden font-bold text-white">INV-2026-001</span>
+              </div>
+              <div class="mt-0.5 text-[11px] text-slate-300 flex sm:justify-end items-center gap-1.5">
+                <span>Date:</span>
+                <input type="date" id="invDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-1.5 py-0.5 rounded border border-slate-600 bg-slate-800 text-white text-[10.5px]" />
+                <span id="invDateCleanMirror" class="studio-clean-field hidden font-semibold text-white">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inner A4 Paper Body -->
+          <div class="p-5 sm:p-7 space-y-5 text-xs text-slate-800">
+
+            <!-- 2. Bill To & Ledger Balance Standing / Work Status -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/90 space-y-1.5">
+              <div class="p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/90 space-y-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-semibold uppercase tracking-wider text-[#0f2454]">Bill To</span>
-                  <button type="button" onclick="openClientModal()" class="studio-edit-field text-[10.5px] text-[#0f2454] hover:underline font-medium">+ Add Party</button>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#0b1528]">BILLED TO (CLIENT / ENTITY)</span>
+                  <button type="button" onclick="openClientModal()" class="studio-edit-field text-[10.5px] text-[#0b1528] hover:underline font-medium">+ Add Party</button>
                 </div>
                 <select
                   id="invClientSelect"
                   onchange="onStudioClientChange()"
-                  class="studio-edit-field w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-[#0f2454] text-xs"
+                  class="studio-edit-field w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-[#0b1528] text-xs"
                 ></select>
                 <div id="studioSelectedClientCard" class="text-[11px] text-slate-600 leading-relaxed">
                   Select a party above to auto-fill client details
                 </div>
               </div>
 
-              <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/90 flex flex-col justify-center space-y-1.5 text-[11px]">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-500">Invoice Date:</span>
-                  <input type="date" id="invDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-1 rounded-lg border border-slate-300 bg-white font-medium text-[#0f2454]" />
-                  <span id="invDateCleanMirror" class="studio-clean-field hidden font-semibold text-[#0f2454]">—</span>
+              <div class="p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/90 flex flex-col justify-between space-y-2 text-[11px]">
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">This Invoice Due</span>
+                  <span id="a4TopBalanceDueDisplay" class="text-base font-bold text-[#0b1528] tabular-nums">₹0.00</span>
                 </div>
                 <div id="dueDateRowWrap" class="flex items-center justify-between gap-2">
                   <span class="text-slate-500">Due Date:</span>
-                  <input type="date" id="invDueDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-1 rounded-lg border border-slate-300 bg-white font-medium text-[#0f2454]" />
-                  <span id="invDueDateCleanMirror" class="studio-clean-field hidden font-semibold text-[#0f2454]">—</span>
+                  <input type="date" id="invDueDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium text-[#0b1528]" />
+                  <span id="invDueDateCleanMirror" class="studio-clean-field hidden font-semibold text-[#0b1528]">—</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-slate-500">Work Status:</span>
-                  <select id="invStatusSelect" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-1 rounded-lg border border-slate-300 bg-white font-medium text-[#0f2454]">
+                  <select id="invStatusSelect" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-medium text-[#0b1528]">
                     <option value="Order Received">Order Received</option>
                     <option value="In Process / Production">In Process / Production</option>
                     <option value="Ready for Delivery">Ready for Delivery</option>
                     <option value="Delivered / Completed" selected>Delivered / Completed</option>
                   </select>
-                  <span id="invStatusCleanMirror" class="studio-clean-field hidden font-semibold text-[#0f2454]">Delivered / Completed</span>
+                  <span id="invStatusCleanMirror" class="studio-clean-field hidden font-semibold text-[#0b1528]">Delivered / Completed</span>
                 </div>
               </div>
             </div>
 
-            <!-- 3. Line Items Table (Deep Navy Blue Header) -->
+            <!-- 3. Line Items Table (Matching Midnight Navy Header) -->
             <div class="space-y-2">
               <div class="overflow-x-auto rounded-xl border border-slate-200">
                 <table class="w-full text-left border-collapse">
                   <thead>
-                    <tr class="bg-[#0f2454] text-white uppercase text-[10px] tracking-wider">
+                    <tr class="bg-[#0b1528] text-white uppercase text-[10px] tracking-wider">
                       <th class="py-2.5 px-3 w-9 font-semibold">#</th>
                       <th class="py-2.5 px-3 font-semibold">Item &amp; Description</th>
                       <th class="py-2.5 px-2.5 w-28 font-semibold">Size / Spec</th>
@@ -951,32 +947,38 @@
               <button
                 type="button"
                 onclick="addStudioItemRow()"
-                class="studio-edit-field w-full py-2 rounded-xl border border-dashed border-blue-300 bg-blue-50/30 hover:bg-blue-50 text-[#0f2454] text-xs font-medium transition"
+                class="studio-edit-field w-full py-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 hover:bg-slate-100 text-[#0b1528] text-xs font-medium transition"
               >
                 + Add Item Row
               </button>
             </div>
 
-            <!-- 4. Bottom Summary, UPI QR, Notes, Terms & Authorized Signatory -->
+            <!-- 4. Bottom Summary, Separate Cleared Receipts Log, Separate UPI QR, Notes & Terms -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start pt-1">
               <div class="sm:col-span-7 space-y-2.5">
+                <!-- Separate Cleared Receipts Log Card (Shown Only When Receipts Exist) -->
+                <div id="studioClearedReceiptsCard" class="hidden p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-[11px]">
+                  <div class="font-bold uppercase tracking-wider text-[9.5px] text-emerald-800 mb-1">Cleared Receipts Log</div>
+                  <div id="studioClearedReceiptsLog" class="space-y-0.5 text-emerald-900 font-medium tabular-nums"></div>
+                </div>
+
+                <!-- Separate Clean Instant Scan & Pay UPI Card -->
                 <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
                   <img
                     src="https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=upi%3A%2F%2Fpay%3Fpa%3D9458614610-2%40ybl%26pn%3DCoolArt%26cu%3DINR"
                     alt="UPI QR"
-                    class="w-16 h-16 rounded-lg border border-slate-200 bg-white p-0.5 shrink-0"
+                    class="w-14 h-14 rounded-lg border border-slate-200 bg-white p-0.5 shrink-0"
                   />
                   <div class="text-[11px]">
-                    <div class="font-semibold text-[#0f2454]">Instant Scan &amp; Pay (UPI)</div>
+                    <div class="font-semibold text-[#0b1528]">Instant Scan &amp; Pay (UPI)</div>
                     <div class="text-slate-600">UPI ID: <strong>9458614610-2@ybl</strong></div>
-                    <div class="text-slate-500 text-[10px]">PhonePe • Google Pay • Paytm • BHIM</div>
-                    <div id="studioClearedReceiptsLog" class="mt-1 text-[10px] text-emerald-700 font-medium"></div>
+                    <div class="text-slate-500 text-[10px]">GPay • PhonePe • Paytm • BHIM</div>
                   </div>
                 </div>
 
                 <!-- Notes -->
                 <div id="a4NotesBlock">
-                  <div class="text-[10.5px] font-semibold text-[#0f2454] mb-0.5">Notes:</div>
+                  <div class="text-[10.5px] font-semibold text-[#0b1528] mb-0.5">Notes:</div>
                   <input
                     type="text"
                     id="invNotesInput"
@@ -990,7 +992,7 @@
                 <!-- Terms & Conditions -->
                 <div id="a4TermsBlock" class="space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1">
-                    <span class="text-[10.5px] font-semibold text-[#0f2454]">Terms &amp; Conditions:</span>
+                    <span class="text-[10.5px] font-semibold text-[#0b1528]">Terms &amp; Conditions:</span>
                     <div class="studio-edit-field flex items-center gap-1">
                       <button type="button" onclick="applyTermsPreset('photography')" class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-[9.5px] font-medium">Photography</button>
                       <button type="button" onclick="applyTermsPreset('printing')" class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-[9.5px] font-medium">Printing</button>
@@ -1011,19 +1013,19 @@
               <div class="sm:col-span-5 space-y-1.5">
                 <div class="flex justify-between py-1 px-2">
                   <span class="text-slate-600">Sub Total</span>
-                  <strong id="studioGrossDisplay" class="text-[#0f2454] tabular-nums">₹0.00</strong>
+                  <strong id="studioGrossDisplay" class="text-[#0b1528] tabular-nums">₹0.00</strong>
                 </div>
 
                 <div id="a4DiscountRow" class="flex justify-between items-center py-1 px-2 text-emerald-700">
                   <span>Discount</span>
                   <div class="studio-edit-field flex items-center gap-1">
                     <span>- ₹</span>
-                    <input type="number" step="0.01" id="invDiscountInput" value="0" oninput="recalcStudioTotals()" class="w-20 text-right px-2 py-0.5 rounded border border-slate-300 bg-white font-semibold text-[#0f2454]" />
+                    <input type="number" step="0.01" id="invDiscountInput" value="0" oninput="recalcStudioTotals()" class="w-20 text-right px-2 py-0.5 rounded border border-slate-300 bg-white font-semibold text-[#0b1528]" />
                   </div>
                   <strong id="invDiscountCleanMirror" class="studio-clean-field hidden tabular-nums">- ₹0.00</strong>
                 </div>
 
-                <div class="flex justify-between py-1.5 px-2 border-t border-slate-200 text-sm font-bold text-[#0f2454]">
+                <div class="flex justify-between py-1.5 px-2 border-t border-slate-200 text-sm font-bold text-[#0b1528]">
                   <span>Total</span>
                   <span id="studioNetDisplay" class="tabular-nums">₹0.00</span>
                 </div>
@@ -1053,15 +1055,15 @@
                   <input type="hidden" id="invSpotRefInput" value="" />
                 </div>
 
-                <!-- Bold CoolArt Navy Blue Balance Due Bar -->
-                <div class="flex justify-between py-2.5 px-3 rounded-xl bg-[#0f2454] text-white font-bold text-sm">
+                <!-- Bold Midnight Navy Balance Due Bar -->
+                <div class="flex justify-between py-2.5 px-3 rounded-xl bg-[#0b1528] text-white font-bold text-sm">
                   <span>Balance Due</span>
                   <span id="studioBalanceDisplay" class="tabular-nums">₹0.00</span>
                 </div>
 
                 <!-- Authorized Signatory -->
                 <div class="pt-7 text-right text-[10px] text-slate-500">
-                  <div class="inline-block border-t border-blue-900/40 pt-1 px-3 font-medium text-[#0f2454]">
+                  <div class="inline-block border-t border-slate-400 pt-1 px-3 font-medium text-[#0b1528]">
                     Authorized Signatory • CoolArt®
                   </div>
                 </div>
@@ -1072,12 +1074,12 @@
             <div class="pt-3 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
               <div class="flex items-center gap-1.5">
                 <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-3.5 object-contain" />
-                <span class="font-medium text-[#0f2454]">CoolArt® • You Think, We Make</span>
+                <span class="font-medium text-[#0b1528]">CoolArt® • You Think, We Make</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <span>Powered by</span>
                 <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 object-contain" />
-                <span>• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
+                <span>• Developed by <strong class="text-[#0b1528]">Cool Art®</strong></span>
               </div>
             </div>
 
@@ -1638,6 +1640,14 @@
     }
 
     /* ---------- Case-Insensitive Cloud Sheet Field Picker ---------- */
+    function parseNumericValue(val, fallback = 0) {
+      if (val === undefined || val === null || val === "") return fallback;
+      if (typeof val === "number") return isNaN(val) ? fallback : val;
+      const cleaned = String(val).replace(/[₹,\s]/g, "").trim();
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? fallback : num;
+    }
+
     function pickField(row, keys, fallback = "") {
       if (!row || typeof row !== "object") return fallback;
       const map = {};
@@ -1716,25 +1726,26 @@
         if (Array.isArray(rawInvoices)) {
           state.invoices = rawInvoices
             .map((r, idx) => {
-              const gross = round2(pickField(r, ["Gross_Total", "Subtotal", "gross_total"], 0));
-              const discount = round2(pickField(r, ["Discount", "discount"], 0));
-              const net = round2(pickField(r, ["Net_Total", "Total_Amount", "net_total", "total"], gross - discount));
-              const jobCost = round2(pickField(r, ["Job_Cost", "Internal_Cost", "Cost", "job_cost", "internal_cost"], 0));
-              const costBreakdownRaw = String(pickField(r, ["Cost_Items", "Job_Cost_Items", "Cost_Details", "cost_items"], "")).trim();
+              const gross = round2(parseNumericValue(pickField(r, ["Gross_Amount", "Gross_Total", "Gross_Value", "Subtotal", "Gross", "gross_total"], 0), 0));
+              const discount = round2(parseNumericValue(pickField(r, ["Discount_Amount", "Discount", "Special_Discount", "discount"], 0), 0));
+              const netRaw = round2(parseNumericValue(pickField(r, ["Net_Total", "Net_Invoiced_Value", "Net_Value", "Total_Amount", "Net_Payable", "Amount", "Total", "net_total"], 0), 0));
+              const net = netRaw > 0 ? netRaw : Math.max(0, round2(gross - discount));
+              const jobCost = round2(parseNumericValue(pickField(r, ["Job_Cost", "JobCost", "Internal_Cost", "Internal_Job_Cost", "Production_Cost", "Raw_Cost", "Cost", "job_cost"], 0), 0));
+              const costBreakdownRaw = String(pickField(r, ["Cost_Items", "Job_Cost_Items", "Cost_Details", "Internal_Cost_Details", "cost_items"], "")).trim();
               return {
-                invoice_id: String(pickField(r, ["Invoice_ID", "Invoice_No", "invoice_id"], "INV-" + (idx + 1))).trim(),
-                client_id: String(pickField(r, ["Client_ID", "client_id"], "")).trim(),
-                client_name: String(pickField(r, ["Client_Name", "client_name", "Party_Name"], "")).trim(),
-                date: cleanISODate(pickField(r, ["Invoice_Date", "Date", "date"], getTodayISO())),
+                invoice_id: String(pickField(r, ["Invoice_ID", "Invoice_No", "Bill_No", "invoice_id"], "INV-" + (idx + 1))).trim(),
+                client_id: String(pickField(r, ["Client_ID", "Party_ID", "client_id"], "")).trim(),
+                client_name: String(pickField(r, ["Client_Name", "Party_Name", "Customer_Name", "client_name"], "")).trim(),
+                date: cleanISODate(pickField(r, ["Invoice_Date", "Date", "Bill_Date", "date"], getTodayISO())),
                 due_date: cleanISODate(pickField(r, ["Due_Date", "due_date"], "")),
-                gross_total: gross || net + discount,
+                gross_total: gross || round2(net + discount),
                 discount: discount,
                 net_total: net,
                 job_cost: jobCost,
                 cost_items_raw: costBreakdownRaw,
-                status: String(pickField(r, ["Status", "Work_Status", "status"], "Delivered / Completed")).trim(),
-                notes: String(pickField(r, ["Notes", "notes"], "")).trim(),
-                terms: String(pickField(r, ["Terms", "terms"], "")).trim()
+                status: String(pickField(r, ["Work_Status", "Status", "Stage", "status"], "Delivered / Completed")).trim(),
+                notes: String(pickField(r, ["Notes", "Remarks", "notes"], "")).trim(),
+                terms: String(pickField(r, ["Terms", "Terms_Conditions", "terms"], "")).trim()
               };
             })
             .filter((inv) => inv.invoice_id);
@@ -1742,16 +1753,18 @@
 
         if (Array.isArray(rawItems)) {
           state.invoiceItems = rawItems.map((r) => {
-            const qty = Number(pickField(r, ["Qty", "Quantity", "qty"], 1)) || 1;
-            const rate = round2(pickField(r, ["Rate", "Price", "rate"], 0));
-            const rawTot = round2(pickField(r, ["Total", "Amount", "total"], 0));
+            const qty = parseNumericValue(pickField(r, ["Qty", "Quantity", "QTY", "qty"], 1), 1) || 1;
+            const rate = round2(parseNumericValue(pickField(r, ["Rate", "Unit_Rate", "Price", "Unit_Price", "rate"], 0), 0));
+            const rawTot = round2(parseNumericValue(pickField(r, ["Total", "Amount", "Item_Total", "Line_Total", "Net_Amount", "total"], 0), 0));
+            const computedTotal = rawTot > 0 ? rawTot : round2(qty * rate);
+            const computedRate = rate > 0 ? rate : (qty > 0 ? round2(computedTotal / qty) : 0);
             return {
-              invoice_id: String(pickField(r, ["Invoice_ID", "invoice_id"], "")).trim(),
-              description: String(pickField(r, ["Description", "Item", "Work_Description", "description"], "")).trim(),
-              dimension: String(pickField(r, ["Dimension", "Size", "dimension"], "")).trim(),
+              invoice_id: String(pickField(r, ["Invoice_ID", "Invoice_No", "Bill_No", "invoice_id"], "")).trim(),
+              description: String(pickField(r, ["Description", "Work_Description", "Item", "Item_Name", "Particulars", "description"], "")).trim(),
+              dimension: String(pickField(r, ["Dimension", "Size", "Spec", "Remarks", "dimension"], "")).trim(),
               qty,
-              rate,
-              total: rawTot || round2(qty * rate)
+              rate: computedRate,
+              total: computedTotal
             };
           });
         }
@@ -2541,8 +2554,8 @@
       if (matchedItems.length > 0) {
         state.studioItems = matchedItems.map((it) => {
           const q = Number(it.qty) || 1;
-          const r = round2(it.rate);
-          const t = round2(it.total) || round2(q * r);
+          const t = round2(it.total) || round2(q * round2(it.rate));
+          const r = round2(it.rate) || (q > 0 ? round2(t / q) : 0);
           return {
             description: it.description || "Commercial Design & Print Work",
             dimension: it.dimension || "",
@@ -2858,13 +2871,21 @@
       const paidMirror = document.getElementById("studioTotalPaidCleanMirror");
       if (paidMirror) paidMirror.textContent = formatINR(totalPaid);
 
+      const logCard = document.getElementById("studioClearedReceiptsCard");
       const logEl = document.getElementById("studioClearedReceiptsLog");
-      if (logEl) {
-        logEl.innerHTML = matchedReceipts.length
-          ? `Cleared: ${matchedReceipts.map((p) => `${formatDateDMY(p.date)} (${formatINR(p.amount)})`).join(", ")}`
-          : priorReceipts > 0
-          ? `Account Cleared: ${formatINR(priorReceipts)}`
-          : "";
+      if (logCard && logEl) {
+        if (matchedReceipts.length > 0) {
+          logCard.classList.remove("hidden");
+          logEl.innerHTML = matchedReceipts
+            .map((p) => `<div>• ${formatDateDMY(p.date)} — ${escapeHtml(p.mode || "Receipt")}: <strong>${formatINR(p.amount)}</strong></div>`)
+            .join("");
+        } else if (priorReceipts > 0) {
+          logCard.classList.remove("hidden");
+          logEl.innerHTML = `<div>• Settled via Party Account Ledger: <strong>${formatINR(priorReceipts)}</strong></div>`;
+        } else {
+          logCard.classList.add("hidden");
+          logEl.innerHTML = "";
+        }
       }
 
       syncStudioHeaderMirrors();
