@@ -1064,8 +1064,19 @@
                     <div class="font-bold text-[#0f2454]">Instant Scan &amp; Pay (UPI)</div>
                     <div class="text-slate-600">UPI ID: <strong>9458614610-2@ybl</strong></div>
                     <div class="text-slate-500 text-[10px]">PhonePe • Google Pay • Paytm • BHIM</div>
-                    <div id="studioClearedReceiptsLog" class="mt-1 text-[10px] text-emerald-700 font-semibold"></div>
                   </div>
+                </div>
+
+                <!-- Green Payment Receipts History Box (Shown whenever cleared payments exist on this invoice) -->
+                <div id="studioClearedReceiptsBox" class="hidden rounded-xl border border-emerald-200/90 bg-emerald-50/75 p-3 space-y-1.5">
+                  <div class="flex items-center justify-between border-b border-emerald-200/70 pb-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                      Payment Receipts History
+                    </span>
+                    <span id="studioClearedReceiptsCountBadge" class="text-[10px] font-bold text-emerald-700 tabular-nums"></span>
+                  </div>
+                  <div id="studioClearedReceiptsLog" class="space-y-1 text-[10.5px] text-emerald-950"></div>
                 </div>
 
                 <!-- Notes -->
@@ -3153,12 +3164,27 @@
       const paidMirror = document.getElementById("studioTotalPaidCleanMirror");
       if (paidMirror) paidMirror.textContent = formatINR(totalPaid);
 
+      const boxEl = document.getElementById("studioClearedReceiptsBox");
+      const countBadge = document.getElementById("studioClearedReceiptsCountBadge");
       const logEl = document.getElementById("studioClearedReceiptsLog");
-      if (logEl) {
+      if (logEl && boxEl) {
         const list = state.payments.filter((p) => String(p.invoice_id || "").trim() === invId);
-        logEl.innerHTML = list.length
-          ? `Cleared: ${list.map((p) => `${formatDateDMY(p.date)} (${formatINR(p.amount)})`).join(", ")}`
-          : "";
+        if (list.length > 0) {
+          boxEl.classList.remove("hidden");
+          if (countBadge) countBadge.textContent = `${list.length} Receipt${list.length > 1 ? "s" : ""}`;
+          logEl.innerHTML = list
+            .map(
+              (p, i) => `
+              <div class="flex items-center justify-between gap-2 py-0.5 border-b border-emerald-200/40 last:border-b-0">
+                <span class="truncate"><strong class="text-emerald-800">#${i + 1}</strong> • ${formatDateDMY(p.date)} <span class="text-emerald-700">(${escapeHtml(p.mode || "Payment")})</span></span>
+                <strong class="text-emerald-800 shrink-0 tabular-nums">${formatINR(p.amount)}</strong>
+              </div>`
+            )
+            .join("");
+        } else {
+          boxEl.classList.add("hidden");
+          logEl.innerHTML = "";
+        }
       }
 
       syncStudioHeaderMirrors();
