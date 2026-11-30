@@ -3087,6 +3087,69 @@
       syncStudioHeaderMirrors();
     }
 
+    function toggleMarkFullyPaid() {
+      const checked = document.getElementById("invMarkFullyPaidCheck")?.checked;
+      const gross = round2(state.studioItems.reduce((s, i) => s + round2(i.total), 0));
+      const disc = round2(document.getElementById("invDiscountInput")?.value || 0);
+      const net = Math.max(0, round2(gross - disc));
+      if (checked) {
+        document.getElementById("invSpotPaidInput").value = net;
+      }
+      recalcStudioTotals();
+    }
+
+    function recalcStudioTotals() {
+      const gross = round2(state.studioItems.reduce((s, i) => s + round2(i.total), 0));
+      const disc = round2(document.getElementById("invDiscountInput")?.value || 0);
+      const net = Math.max(0, round2(gross - disc));
+      const spotPaid = round2(document.getElementById("invSpotPaidInput")?.value || 0);
+      const jobCost = round2(document.getElementById("invJobCostInput")?.value || 0);
+
+      const invId = (document.getElementById("invIdInput")?.value || "").trim();
+      const priorReceipts = state.payments
+        .filter((p) => String(p.invoice_id || "").trim() === invId)
+        .reduce((s, p) => s + round2(p.amount), 0);
+
+      const totalPaid = round2(priorReceipts + spotPaid);
+      const balance = round2(net - totalPaid);
+      const profit = round2(net - jobCost);
+      const seva = round2(Math.max(0, profit) * 0.1);
+
+      const grossEl = document.getElementById("studioGrossDisplay");
+      if (grossEl) grossEl.textContent = formatINR(gross);
+
+      const netEl = document.getElementById("studioNetDisplay");
+      if (netEl) netEl.textContent = formatINR(net);
+
+      const balEl = document.getElementById("studioBalanceDisplay");
+      if (balEl) balEl.textContent = formatINR(balance);
+
+      const topBalEl = document.getElementById("a4TopBalanceDueDisplay");
+      if (topBalEl) topBalEl.textContent = formatINR(balance);
+
+      const profEl = document.getElementById("studioProfitDisplay");
+      if (profEl) profEl.textContent = formatINR(profit);
+
+      const sevaEl = document.getElementById("studioSevaDisplay");
+      if (sevaEl) sevaEl.textContent = formatINR(seva);
+
+      const discMirror = document.getElementById("invDiscountCleanMirror");
+      if (discMirror) discMirror.textContent = "- " + formatINR(disc);
+
+      const paidMirror = document.getElementById("studioTotalPaidCleanMirror");
+      if (paidMirror) paidMirror.textContent = formatINR(totalPaid);
+
+      const logEl = document.getElementById("studioClearedReceiptsLog");
+      if (logEl) {
+        const list = state.payments.filter((p) => String(p.invoice_id || "").trim() === invId);
+        logEl.innerHTML = list.length
+          ? `Cleared: ${list.map((p) => `${formatDateDMY(p.date)} (${formatINR(p.amount)})`).join(", ")}`
+          : "";
+      }
+
+      syncStudioHeaderMirrors();
+    }
+
     function downloadStudioInvoiceA4PDF() {
       const prevMode = state.studioMode;
       setStudioMode("preview");
