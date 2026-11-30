@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoolArt® — Enterprise Commercial Billing & Cloud Ledger (v11.3 Final)</title>
+  <title>CoolArt® — Enterprise Commercial Billing & Cloud Ledger (v11.6 Final)</title>
   <link rel="icon" type="image/png" href="fevicon.png" />
 
-  <!-- Clean, Simple & Refined DM Sans Typography (From v10.6) -->
+  <!-- Clean, Simple & Refined DM Sans + Inter Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -51,6 +51,23 @@
       imgEl.onerror = null;
       imgEl.src = "https://placehold.co/120x120/fef3c7/92400e?text=10%25";
     };
+
+    window.handleCoolArtWhiteLogoFallback = function (imgEl) {
+      if (!imgEl) return;
+      imgEl.onerror = null;
+      imgEl.style.visibility = "hidden";
+    };
+
+    window.handleCoolArtDarkLogoFallback = function (imgEl) {
+      if (!imgEl) return;
+      if (!imgEl.dataset.fallbackStage) {
+        imgEl.dataset.fallbackStage = "1";
+        imgEl.src = "cool art logo.png";
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.style.visibility = "hidden";
+    };
   </script>
 
   <style>
@@ -71,6 +88,7 @@
 
     .tabular-nums {
       font-variant-numeric: tabular-nums;
+      font-family: 'Inter', 'DM Sans', sans-serif;
     }
 
     /* Subtle KPI Card Tint Pattern */
@@ -154,6 +172,9 @@
         padding: 0 !important;
         margin: 0 !important;
       }
+      .print-only-banner {
+        display: flex !important;
+      }
       .a4-paper-frame,
       .print-sheet {
         box-shadow: none !important;
@@ -163,6 +184,14 @@
         max-width: 100% !important;
         min-height: auto !important;
         width: 100% !important;
+      }
+      table {
+        width: 100% !important;
+        font-size: 9.5px !important;
+      }
+      th, td {
+        padding: 5px 6px !important;
+        white-space: nowrap !important;
       }
       * {
         -webkit-print-color-adjust: exact !important;
@@ -216,7 +245,7 @@
   <!-- Mobile Drawer Backdrop -->
   <div id="mobileSidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-[#0a1938]/60 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
 
-  <!-- ==================== FIXED LEFT SIDEBAR (DEEP NAVY BLUE THEME FROM v10.6) ==================== -->
+  <!-- ==================== FIXED LEFT SIDEBAR (DEEP NAVY BLUE THEME) ==================== -->
   <aside id="appSidebar" class="fixed inset-y-0 left-0 z-50 w-[260px] bg-[#0f2454] text-blue-100 flex flex-col border-r border-blue-900/80 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
     <!-- Top Brand Block with Fevicon -->
     <div class="px-4 pt-5 pb-4 text-center border-b border-blue-900/80">
@@ -351,10 +380,10 @@
     <div class="p-3 border-t border-blue-900/80 bg-[#0b1b40] space-y-2">
       <div class="rounded-2xl bg-gradient-to-b from-[#152f6b] to-[#0d1f49] border border-blue-700/60 p-3 text-center shadow-inner">
         <div id="sbDigitalClockTime" class="silver-digital-clock text-lg font-extrabold tracking-wider">12:00:00 PM</div>
-        <div id="sbDigitalClockDayDate" class="text-[10px] font-medium text-blue-200 mt-0.5">Sunday • 29-11-2026</div>
+        <div id="sbDigitalClockDayDate" class="text-[10px] font-medium text-blue-200 mt-0.5">Monday • 30-11-2026</div>
       </div>
       <div class="text-center text-[10px] text-blue-300/75 font-medium">
-        Build v11.3 Final • Updated 29-11-2026
+        Build v11.6 Final • Updated 30-11-2026
       </div>
     </div>
   </aside>
@@ -362,7 +391,7 @@
   <!-- ==================== MAIN CONTENT SHELL ==================== -->
   <div id="mainShell" class="flex-1 flex flex-col min-h-screen lg:ml-[260px] pb-12 w-full">
 
-    <!-- Top Deep Navy Brand Header (Exact v10.6 Placement: Left White Logo, Right Sync + Lock) -->
+    <!-- Top Deep Navy Brand Header -->
     <header id="topBrandHeader" class="sticky top-0 z-30 bg-[#0f2454] border-b border-blue-900/90 text-white">
       <div class="max-w-[1260px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <!-- Left: Mobile 3-Line Hamburger Icon + White CoolArt® Logo -->
@@ -380,7 +409,7 @@
 
           <img
             src="cool-art-logo white.png"
-            onerror="this.onerror=null;this.src='cool-art-logo.png';"
+            onerror="handleCoolArtWhiteLogoFallback(this)"
             alt="CoolArt®"
             class="h-6 sm:h-7 object-contain"
           />
@@ -443,7 +472,7 @@
             </div>
           </div>
 
-          <!-- Compact 2-Col Sacred Cards Wrapper (Compact on Mobile so everything fits on 1 phone screen) -->
+          <!-- Compact 2-Col Sacred Cards Wrapper -->
           <div class="lg:col-span-2 grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
             <!-- Zone B: Laxmi-Narayan Card -->
             <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50/95 via-orange-50/70 to-yellow-50/95 border border-amber-200/90 shadow-sm flex items-stretch h-[96px] sm:h-[116px]">
@@ -589,12 +618,12 @@
           <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="bg-slate-50/80 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-100">
+                <tr class="bg-slate-50/90 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200/80 whitespace-nowrap">
                   <th class="py-3 px-4 font-semibold">Client / Party Name</th>
-                  <th class="py-3 px-4 font-semibold">Latest Activity</th>
-                  <th class="py-3 px-4 font-semibold text-right">Billed (₹)</th>
-                  <th class="py-3 px-4 font-semibold text-right">Cleared (₹)</th>
-                  <th class="py-3 px-4 font-semibold text-right">Balance Due (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold">Latest Activity</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Billed (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Cleared (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Balance Due (₹)</th>
                   <th class="py-3 px-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
@@ -620,9 +649,49 @@
             <button type="button" onclick="openNewInvoiceStudio()" class="px-4 py-2 rounded-xl bg-[#0f2454] hover:bg-[#17357a] text-white text-xs font-semibold shadow-sm">
               + Create Sales Invoice
             </button>
-            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0f2454]">
-              Print / A4 Report
+            <button type="button" onclick="downloadElementAsA4PDF('salesInvoicesPrintArea', 'CoolArt_Sales_Register')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              ↓ A4 PDF
             </button>
+            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0f2454]">
+              Print A4
+            </button>
+          </div>
+        </div>
+
+        <div id="salesInvoicesPrintArea" class="space-y-4">
+        <!-- Print-Only Branded Dark Banner Header -->
+        <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
+          <div class="flex items-center gap-4">
+            <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+            <div class="w-px h-9 bg-slate-600/70"></div>
+            <div>
+              <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+              <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SALES REGISTER</span>
+            <div class="text-base font-extrabold text-white mt-1">All Commercial Invoices</div>
+            <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="siPrintDateSpan"></span></div>
+          </div>
+        </div>
+
+        <!-- Print-Only Branded Dark Banner Header -->
+        <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+              <div class="w-px h-9 bg-slate-600/70"></div>
+              <div>
+                <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+                <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SALES REGISTER</span>
+              <div class="text-base font-extrabold text-white mt-1">All Commercial Invoices</div>
+              <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="siPrintDateSpan"></span></div>
+            </div>
           </div>
         </div>
 
@@ -674,20 +743,21 @@
           <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="bg-[#0f2454] text-white uppercase text-[10px] tracking-wider">
-                  <th class="py-3 px-4">Invoice #</th>
-                  <th class="py-3 px-4">Date</th>
-                  <th class="py-3 px-4">Party / Client</th>
-                  <th class="py-3 px-4 text-right">Net Total (₹)</th>
-                  <th class="py-3 px-4 text-right">Received (₹)</th>
-                  <th class="py-3 px-4 text-right">Balance Due (₹)</th>
-                  <th class="py-3 px-4 text-center">Status</th>
-                  <th class="py-3 px-4 text-right no-print">Actions</th>
+                <tr class="bg-slate-50/90 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200/80 whitespace-nowrap">
+                  <th class="py-3 px-4 font-semibold">Invoice #</th>
+                  <th class="py-3 px-3.5 font-semibold">Date</th>
+                  <th class="py-3 px-3.5 font-semibold">Party / Client</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Net Total (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Received (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Balance Due (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold text-center">Status</th>
+                  <th class="py-3 px-4 font-semibold text-right no-print">Actions</th>
                 </tr>
               </thead>
               <tbody id="salesInvoicesTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
+        </div>
         </div>
       </section>
 
@@ -710,6 +780,25 @@
             <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0f2454]">
               Print / A4 Report
             </button>
+          </div>
+        </div>
+
+        <!-- Print-Only Branded Dark Banner Header -->
+        <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+              <div class="w-px h-9 bg-slate-600/70"></div>
+              <div>
+                <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+                <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">PARTIES DIRECTORY</span>
+              <div class="text-base font-extrabold text-white mt-1">Client Accounts Summary</div>
+              <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="partyPrintDateSpan"></span></div>
+            </div>
           </div>
         </div>
 
@@ -745,11 +834,11 @@
             <div class="hidden md:block overflow-x-auto max-h-[560px] overflow-y-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr class="bg-[#0f2454] text-white uppercase text-[10px]">
-                    <th class="py-2.5 px-3.5">Party Name</th>
-                    <th class="py-2.5 px-3.5">Mobile</th>
-                    <th class="py-2.5 px-3.5 text-right">Balance</th>
-                    <th class="py-2.5 px-3.5 text-right no-print">Action</th>
+                  <tr class="bg-slate-50/90 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200/80 whitespace-nowrap">
+                    <th class="py-2.5 px-3.5 font-semibold">Party Name</th>
+                    <th class="py-2.5 px-3.5 font-semibold">Mobile</th>
+                    <th class="py-2.5 px-3.5 font-semibold text-right">Balance (₹)</th>
+                    <th class="py-2.5 px-3.5 font-semibold text-right no-print">Action</th>
                   </tr>
                 </thead>
                 <tbody id="allPartyTableBody" class="divide-y divide-slate-100"></tbody>
@@ -820,7 +909,7 @@
         </div>
       </section>
 
-      <!-- ==================== 5. WYSIWYG A4 SALES INVOICE STUDIO (NAVY BLUE THEME) ==================== -->
+      <!-- ==================== 5. WYSIWYG A4 SALES INVOICE STUDIO ==================== -->
       <section id="view-invoiceStudio" class="hidden space-y-4">
         <!-- Top Action Bar -->
         <div class="max-w-[794px] mx-auto bg-white rounded-2xl px-3.5 sm:px-5 py-3 border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-2.5 no-print">
@@ -864,64 +953,55 @@
         </div>
 
         <!-- DIRECT A4 PAPER SHEET (USED FOR BOTH LIVE EDITING & CLEAN A4 PRINT/PDF) -->
-        <div id="studioA4SheetWrapper" class="a4-paper-frame rounded-2xl border border-slate-200/90 shadow-md p-5 sm:p-8 print-sheet">
-          <div class="space-y-5 text-xs text-slate-800">
-
-            <!-- 1. Separated CoolArt® Brand Header (Navy Blue Accent) -->
-            <div class="flex flex-col sm:flex-row justify-between items-start gap-4 pb-4 border-b-2 border-[#0f2454]">
-              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
-                <div class="px-3 py-2 rounded-xl bg-slate-50 border border-blue-200/80 flex items-center justify-center shrink-0">
-                  <img
-                    src="cool art logo_2.png"
-                    onerror="this.onerror=null;this.src='cool art logo.png';"
-                    alt="CoolArt®"
-                    class="h-9 sm:h-10 object-contain"
-                  />
+        <div id="studioA4SheetWrapper" class="a4-paper-frame rounded-2xl border border-slate-200/90 shadow-md overflow-hidden print-sheet">
+          <!-- 1. Dark Midnight-Navy Rounded Banner Header (Exact Screenshot Style) -->
+          <div class="bg-[#0b162c] text-white px-5 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <img
+                src="cool-art-logo white.png"
+                onerror="handleCoolArtWhiteLogoFallback(this)"
+                alt="CoolArt®"
+                class="h-7 sm:h-9 object-contain shrink-0"
+              />
+              <div class="w-px h-9 bg-slate-600/75 shrink-0"></div>
+              <div>
+                <div class="text-xs sm:text-[15px] font-extrabold uppercase tracking-wider text-white leading-tight">
+                  COMMERCIAL ACCOUNTS DIVISION
                 </div>
-
-                <div class="hidden sm:block w-px h-14 bg-blue-200"></div>
-
-                <div class="space-y-1">
-                  <div class="flex flex-wrap items-baseline gap-2">
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight text-[#0f2454]">CoolArt®</span>
-                    <span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-bold tracking-wide text-[#0f2454]">
-                      You Think, We Make
-                    </span>
-                  </div>
-                  <div class="text-[11px] font-semibold text-slate-700">
-                    Commercial Printing • Branding • Signage • Photography
-                  </div>
-                  <div class="text-[10.5px] text-slate-500">
-                    Main Market, Nahal, Atrauli, Dist. Aligarh (U.P.) • Mob: +91 9458614610
-                  </div>
-                </div>
-              </div>
-
-              <!-- Top Right INVOICE Title, Editable/Clean Invoice No & Balance Due Badge -->
-              <div class="sm:text-right shrink-0">
-                <div class="text-2xl font-extrabold tracking-tight text-[#0f2454]">INVOICE</div>
-                <div class="mt-0.5 flex sm:justify-end items-center gap-1 font-bold text-[#0f2454]">
-                  <span>#</span>
-                  <input
-                    type="text"
-                    id="invIdInput"
-                    oninput="syncStudioHeaderMirrors()"
-                    class="studio-edit-field w-32 sm:text-right px-2 py-0.5 rounded-lg border border-blue-200 bg-blue-50/40 font-bold text-[#0f2454] focus:outline-none focus:border-[#0f2454]"
-                  />
-                  <span id="invIdCleanMirror" class="studio-clean-field hidden font-bold text-[#0f2454]">INV-2026-001</span>
-                </div>
-                <div class="mt-2 inline-block px-3 py-1.5 rounded-xl bg-blue-50/80 border border-blue-200">
-                  <div class="text-[9.5px] uppercase font-bold text-[#0f2454]/75">Balance Due</div>
-                  <div id="a4TopBalanceDueDisplay" class="text-base font-extrabold text-[#0f2454] tabular-nums">₹0.00</div>
+                <div class="text-[10.5px] sm:text-xs text-slate-300 mt-0.5">
+                  Branding • Signage • Large-Format Fabrication
                 </div>
               </div>
             </div>
 
-            <!-- 2. Bill To & Invoice Metadata -->
+            <div class="sm:text-right shrink-0">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
+                COMMERCIAL INVOICE
+              </span>
+              <div class="mt-1 flex sm:justify-end items-center gap-1 text-lg sm:text-xl font-extrabold text-white tracking-tight tabular-nums">
+                <input
+                  type="text"
+                  id="invIdInput"
+                  oninput="syncStudioHeaderMirrors()"
+                  class="studio-edit-field w-36 sm:text-right px-2 py-0.5 rounded-lg border border-slate-600 bg-slate-800/80 font-extrabold text-white text-sm focus:outline-none focus:border-emerald-400"
+                />
+                <span id="invIdCleanMirror" class="studio-clean-field hidden font-extrabold text-white">INV-2026-001</span>
+              </div>
+              <div class="mt-0.5 flex sm:justify-end items-center gap-1.5 text-[11px] text-slate-300 tabular-nums">
+                <span>Date:</span>
+                <input type="date" id="invDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-1.5 py-0.5 rounded border border-slate-600 bg-slate-800/80 font-semibold text-white text-[11px]" />
+                <span id="invDateCleanMirror" class="studio-clean-field hidden font-bold text-white">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-8 space-y-5 text-xs text-slate-800">
+
+            <!-- 2. Billed To (Client / Entity) & Invoice Status / Due Summary -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/90 space-y-1.5">
+              <div class="p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/90 space-y-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#0f2454]">Bill To</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#0f2454]">BILLED TO (CLIENT / ENTITY)</span>
                   <button type="button" onclick="openClientModal()" class="studio-edit-field text-[10.5px] text-[#0f2454] hover:underline font-semibold">+ Add Party</button>
                 </div>
                 <select
@@ -934,26 +1014,27 @@
                 </div>
               </div>
 
-              <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/90 flex flex-col justify-center space-y-1.5 text-[11px]">
+              <div class="p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/90 flex flex-col justify-between space-y-2 text-[11px]">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-500 font-medium">Invoice Date:</span>
-                  <input type="date" id="invDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-[#0f2454]" />
-                  <span id="invDateCleanMirror" class="studio-clean-field hidden font-bold text-[#0f2454]">—</span>
+                  <div>
+                    <div class="text-[9.5px] uppercase font-bold text-slate-400">THIS INVOICE DUE</div>
+                    <div id="a4TopBalanceDueDisplay" class="text-lg font-extrabold text-[#0f2454] tabular-nums">₹0.00</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[9.5px] uppercase font-bold text-slate-400">Work Status</div>
+                    <select id="invStatusSelect" onchange="syncStudioHeaderMirrors()" class="studio-edit-field mt-0.5 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-[#0f2454]">
+                      <option value="Order Received">Order Received</option>
+                      <option value="In Process / Production">In Process / Production</option>
+                      <option value="Ready for Delivery">Ready for Delivery</option>
+                      <option value="Delivered / Completed" selected>Delivered / Completed</option>
+                    </select>
+                    <div id="invStatusCleanMirror" class="studio-clean-field hidden font-bold text-[#0f2454] mt-0.5">Delivered / Completed</div>
+                  </div>
                 </div>
-                <div id="dueDateRowWrap" class="flex items-center justify-between gap-2">
+                <div id="dueDateRowWrap" class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80">
                   <span class="text-slate-500 font-medium">Due Date:</span>
-                  <input type="date" id="invDueDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-[#0f2454]" />
+                  <input type="date" id="invDueDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-0.5 rounded-lg border border-slate-300 bg-white font-semibold text-[#0f2454]" />
                   <span id="invDueDateCleanMirror" class="studio-clean-field hidden font-bold text-[#0f2454]">—</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-500 font-medium">Work Status:</span>
-                  <select id="invStatusSelect" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-[#0f2454]">
-                    <option value="Order Received">Order Received</option>
-                    <option value="In Process / Production">In Process / Production</option>
-                    <option value="Ready for Delivery">Ready for Delivery</option>
-                    <option value="Delivered / Completed" selected>Delivered / Completed</option>
-                  </select>
-                  <span id="invStatusCleanMirror" class="studio-clean-field hidden font-bold text-[#0f2454]">Delivered / Completed</span>
                 </div>
               </div>
             </div>
@@ -963,7 +1044,7 @@
               <div class="overflow-x-auto rounded-xl border border-slate-200">
                 <table class="w-full text-left border-collapse">
                   <thead>
-                    <tr class="bg-[#0f2454] text-white uppercase text-[10px] tracking-wider">
+                    <tr class="bg-[#0f2454] text-white uppercase text-[10px] tracking-wider whitespace-nowrap">
                       <th class="py-2.5 px-3 w-9">#</th>
                       <th class="py-2.5 px-3">Item &amp; Description</th>
                       <th class="py-2.5 px-2.5 w-28">Size / Spec</th>
@@ -1099,7 +1180,7 @@
             <!-- 5. Clean Branded Invoice Bottom Strip -->
             <div class="pt-3 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
               <div class="flex items-center gap-1.5">
-                <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-3.5 object-contain" />
+                <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain" />
                 <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
               </div>
               <div class="flex items-center gap-1.5">
@@ -1197,7 +1278,24 @@
           <div id="payPendingInvoicesPreview" class="pt-1 no-print"></div>
 
           <!-- All Past Cleared Payments History + A4 Print/PDF -->
-          <div class="pt-4 border-t border-slate-200 space-y-3">
+          <div id="paymentsHistoryPrintArea" class="pt-4 border-t border-slate-200 space-y-3">
+            <!-- Print-Only Branded Dark Banner Header -->
+            <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
+              <div class="flex items-center gap-4">
+                <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+                <div class="w-px h-9 bg-slate-600/70"></div>
+                <div>
+                  <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+                  <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">PAYMENT RECEIPTS</span>
+                <div class="text-base font-extrabold text-white mt-1">Cleared Receipts Register</div>
+                <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="payPrintDateSpan"></span></div>
+              </div>
+            </div>
+
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-bold text-[#0f2454]">All Past Cleared Payments (<span id="payHistoryTotalCount">0</span>)</h3>
@@ -1211,8 +1309,11 @@
                   placeholder="Search party, bill # or mode..."
                   class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:border-[#0f2454]"
                 />
+                <button type="button" onclick="downloadElementAsA4PDF('paymentsHistoryPrintArea', 'CoolArt_Cleared_Receipts')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+                  ↓ A4 PDF
+                </button>
                 <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-[#0f2454] hover:bg-[#17357a] text-white text-xs font-semibold">
-                  Print / A4 Report
+                  Print A4
                 </button>
               </div>
             </div>
@@ -1222,13 +1323,13 @@
               <div class="hidden md:block overflow-x-auto max-h-[380px] overflow-y-auto">
                 <table class="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr class="bg-[#0f2454] text-white uppercase text-[10px]">
-                      <th class="py-2.5 px-3.5">Date</th>
-                      <th class="py-2.5 px-3.5">Receipt #</th>
-                      <th class="py-2.5 px-3.5">Party Name</th>
-                      <th class="py-2.5 px-3.5">Against Bill</th>
-                      <th class="py-2.5 px-3.5">Mode</th>
-                      <th class="py-2.5 px-3.5 text-right">Amount (₹)</th>
+                    <tr class="bg-slate-50/90 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200/80 whitespace-nowrap">
+                      <th class="py-2.5 px-3.5 font-semibold">Date</th>
+                      <th class="py-2.5 px-3.5 font-semibold">Receipt #</th>
+                      <th class="py-2.5 px-3.5 font-semibold">Party Name</th>
+                      <th class="py-2.5 px-3.5 font-semibold">Against Bill</th>
+                      <th class="py-2.5 px-3.5 font-semibold">Mode</th>
+                      <th class="py-2.5 px-3.5 font-semibold text-right">Amount (₹)</th>
                     </tr>
                   </thead>
                   <tbody id="payHistoryTableBody" class="divide-y divide-slate-100"></tbody>
@@ -1312,7 +1413,7 @@
           </div>
         </div>
 
-        <div id="officialStatementSheet" class="bg-white rounded-2xl p-4 sm:p-7 border border-slate-200/90 shadow-sm print-sheet"></div>
+        <div id="officialStatementSheet" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden print-sheet"></div>
       </section>
 
       <!-- ==================== 9. OFFICE EXPENSES VIEW ==================== -->
@@ -1337,18 +1438,37 @@
           </div>
         </div>
 
+        <!-- Print-Only Branded Dark Banner Header -->
+        <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+              <div class="w-px h-9 bg-slate-600/70"></div>
+              <div>
+                <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+                <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">EXPENSE REGISTER</span>
+              <div class="text-base font-extrabold text-white mt-1">Office &amp; Operating Overheads</div>
+              <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="expPrintDateSpan"></span></div>
+            </div>
+          </div>
+        </div>
+
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
           <div id="expensesMobileCards" class="md:hidden divide-y divide-slate-100"></div>
 
           <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="bg-[#0f2454] text-white uppercase text-[10px]">
-                  <th class="py-3 px-4">Date</th>
-                  <th class="py-3 px-4">Category</th>
-                  <th class="py-3 px-4">Description</th>
-                  <th class="py-3 px-4">Mode</th>
-                  <th class="py-3 px-4 text-right">Amount (₹)</th>
+                <tr class="bg-slate-50/90 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200/80 whitespace-nowrap">
+                  <th class="py-3 px-4 font-semibold">Date</th>
+                  <th class="py-3 px-4 font-semibold">Category</th>
+                  <th class="py-3 px-4 font-semibold">Description</th>
+                  <th class="py-3 px-4 font-semibold">Mode</th>
+                  <th class="py-3 px-4 font-semibold text-right">Amount (₹)</th>
                 </tr>
               </thead>
               <tbody id="expensesTableBody" class="divide-y divide-slate-100"></tbody>
@@ -1433,9 +1553,49 @@
             <button type="button" onclick="openSevaSpendModal()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm">
               + Record Seva Withdrawal
             </button>
-            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-950">
-              Print / A4 Ledger
+            <button type="button" onclick="downloadElementAsA4PDF('hanumanBankPrintArea', 'CoolArt_Hanuman_Bank_Ledger')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              ↓ A4 PDF
             </button>
+            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-950">
+              Print A4
+            </button>
+          </div>
+        </div>
+
+        <div id="hanumanBankPrintArea" class="space-y-4">
+        <!-- Print-Only Branded Dark Banner Header -->
+        <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
+          <div class="flex items-center gap-4">
+            <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+            <div class="w-px h-9 bg-slate-600/70"></div>
+            <div>
+              <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+              <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SEVA LEDGER</span>
+            <div class="text-base font-extrabold text-white mt-1">Hanuman Ji Ka Bank (10%)</div>
+            <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="hbPrintDateSpan"></span></div>
+          </div>
+        </div>
+
+        <!-- Print-Only Branded Dark Banner Header -->
+        <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+              <div class="w-px h-9 bg-slate-600/70"></div>
+              <div>
+                <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+                <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SEVA LEDGER</span>
+              <div class="text-base font-extrabold text-white mt-1">Hanuman Ji Ka Bank (10%)</div>
+              <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="hbPrintDateSpan"></span></div>
+            </div>
           </div>
         </div>
 
@@ -1463,28 +1623,29 @@
           <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="bg-amber-50/80 text-amber-900 uppercase text-[10px] border-b border-amber-200/70">
-                  <th class="py-3 px-4">Date</th>
-                  <th class="py-3 px-4">Source / Purpose</th>
-                  <th class="py-3 px-4 text-right">Bill Amt (₹)</th>
-                  <th class="py-3 px-4 text-right">Job Cost (₹)</th>
-                  <th class="py-3 px-4 text-right">Net Profit (₹)</th>
-                  <th class="py-3 px-4">Type</th>
-                  <th class="py-3 px-4 text-right">10% Seva (₹)</th>
+                <tr class="bg-slate-50/90 text-slate-600 uppercase text-[10px] tracking-wider border-b border-slate-200/80 whitespace-nowrap">
+                  <th class="py-3 px-4 font-semibold">Date</th>
+                  <th class="py-3 px-4 font-semibold">Source / Purpose</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Bill Amt (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Job Cost (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold text-right">Net Profit (₹)</th>
+                  <th class="py-3 px-3.5 font-semibold">Type</th>
+                  <th class="py-3 px-4 font-semibold text-right">10% Seva (₹)</th>
                 </tr>
               </thead>
               <tbody id="hanumanLedgerTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
+        </div>
       </section>
     </main>
 
-    <!-- ==================== FIXED OFFICIAL FOOTER (FROM v10.6) ==================== -->
+    <!-- ==================== FIXED OFFICIAL FOOTER ==================== -->
     <footer id="fixedAppFooter" class="fixed bottom-0 left-0 lg:left-[260px] right-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200/90 px-3 sm:px-6 py-1.5 sm:py-2">
       <div class="max-w-[1260px] mx-auto flex flex-wrap items-center justify-between gap-1.5 text-[9.5px] sm:text-[11.5px] text-slate-600">
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-3 sm:h-4 object-contain" />
+          <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3 sm:h-4 object-contain" />
           <span>© 2026 <strong class="text-[#0f2454]">Cool Art®</strong>. All Rights Reserved.</span>
         </div>
         <div class="flex items-center gap-1.5">
@@ -1544,16 +1705,16 @@
       </div>
 
       <div id="brandedReminderCaptureBox" class="rounded-2xl border border-slate-300 overflow-hidden bg-white shadow-md">
-        <div class="bg-[#0f2454] text-white px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="bg-[#0b162c] text-white px-4 py-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
-            <img src="cool-art-logo white.png" onerror="this.onerror=null;this.src='cool-art-logo.png';" alt="CoolArt®" class="h-6 object-contain" />
-            <div class="w-px h-7 bg-blue-700"></div>
+            <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-6 object-contain" />
+            <div class="w-px h-7 bg-slate-600"></div>
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
-              <div class="text-[9px] text-blue-200">You Think, We Make</div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+              <div class="text-[9px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
             </div>
           </div>
-          <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[9px] font-bold uppercase">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold uppercase">
             PAYMENT REMINDER
           </span>
         </div>
@@ -1562,7 +1723,7 @@
 
         <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 text-[9px] text-slate-500">
           <div class="flex items-center gap-1.5">
-            <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-3 object-contain" />
+            <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3 object-contain" />
             <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
           </div>
           <div class="flex items-center gap-1">
@@ -1590,9 +1751,9 @@
   <!-- ==================== CORE APPLICATION LOGIC ==================== -->
   <script>
     const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwXlXsEhAqRUho6zZr-amBL8GJ9BPXHcUI9X54ZRlEj8_vpLxM7UaEHrp_L8cuLFy3BUA/exec";
-    const CACHE_KEY = "coolart_cloud_ledger_v11_3_cache";
+    const CACHE_KEY = "coolart_cloud_ledger_v11_4_cache";
     const SECURITY_PIN_CODE = "2026";
-    const UNLOCK_SESSION_KEY = "coolart_unlocked_v11_3";
+    const UNLOCK_SESSION_KEY = "coolart_unlocked_v11_4";
 
     const TERMS_PRESETS = {
       photography: "1. 50% advance required to confirm shoot booking.\n2. RAW footage remains studio property unless explicitly billed.\n3. Final edited album/video delivery within 15–20 working days.",
@@ -1805,6 +1966,12 @@
         activeNav.classList.remove("text-blue-100");
       }
 
+      const todayLabel = formatDateDMY(getTodayISO());
+      ["siPrintDateSpan", "partyPrintDateSpan", "payPrintDateSpan", "expPrintDateSpan", "hbPrintDateSpan"].forEach((id) => {
+        const sp = document.getElementById(id);
+        if (sp) sp.textContent = todayLabel;
+      });
+
       if (viewName === "dashboard") renderAllViews();
       if (viewName === "salesInvoices") {
         populateSalesInvoicesMonthDropdown();
@@ -1838,7 +2005,10 @@
 
     function loadCacheFromLocal() {
       try {
-        const raw = localStorage.getItem(CACHE_KEY) || localStorage.getItem("coolart_cloud_ledger_v10_6_cache");
+        const raw =
+          localStorage.getItem(CACHE_KEY) ||
+          localStorage.getItem("coolart_cloud_ledger_v11_3_cache") ||
+          localStorage.getItem("coolart_cloud_ledger_v10_6_cache");
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.clients)) state.clients = parsed.clients;
@@ -2227,23 +2397,26 @@
       if (tbody) {
         tbody.innerHTML = enriched
           .map(({ client, totals }) => {
-            const dueClass = totals.due > 0 ? "text-rose-600 font-bold" : "text-slate-500 font-semibold";
+            const dueClass = totals.due > 0 ? "text-rose-600 font-semibold" : "text-slate-500 font-medium";
+            const subInfo = [client.phone, client.address].filter(Boolean).join(" • ") || "—";
             return `
-              <tr class="hover:bg-slate-50/90 transition">
-                <td class="py-3 px-4">
-                  <div class="font-bold text-[#0f2454]">${escapeHtml(client.name)}</div>
-                  <div class="text-[11px] text-slate-500">${escapeHtml(client.phone || "—")} ${client.address ? "• " + escapeHtml(client.address) : ""}</div>
+              <tr class="hover:bg-slate-50/90 transition whitespace-nowrap">
+                <td class="py-3 px-4 max-w-[260px]">
+                  <div class="font-semibold text-[#0f2454] truncate">${escapeHtml(client.name)}</div>
+                  <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(subInfo)}</div>
                 </td>
-                <td class="py-3 px-4 text-slate-600 font-medium">${formatDateDMY(totals.latestDate)}</td>
-                <td class="py-3 px-4 text-right font-semibold text-[#0f2454] tabular-nums">${formatINR(totals.billed)}</td>
-                <td class="py-3 px-4 text-right font-semibold text-emerald-700 tabular-nums">${formatINR(totals.cleared)}</td>
-                <td class="py-3 px-4 text-right ${dueClass} tabular-nums">${formatINR(totals.due)}</td>
+                <td class="py-3 px-3.5 text-slate-600 font-medium tabular-nums">${formatDateDMY(totals.latestDate)}</td>
+                <td class="py-3 px-3.5 text-right font-semibold text-[#0f2454] tabular-nums">${formatINR(totals.billed)}</td>
+                <td class="py-3 px-3.5 text-right font-semibold text-emerald-700 tabular-nums">${formatINR(totals.cleared)}</td>
+                <td class="py-3 px-3.5 text-right ${dueClass} tabular-nums">${formatINR(totals.due)}</td>
                 <td class="py-3 px-4 text-right">
-                  <div class="inline-flex items-center gap-1.5">
-                    <button type="button" onclick="openNewInvoiceStudio('${escapeHtml(client.client_id)}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0f2454] font-semibold text-[11px]">+ Bill</button>
-                    <button type="button" onclick="openPaymentModal('${escapeHtml(client.client_id)}', '')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-[11px]">+ Pay</button>
-                    <button type="button" onclick="openClientStatement('${escapeHtml(client.client_id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px]">Ledger</button>
-                    ${totals.due > 0 ? `<button type="button" onclick="openPaymentReminderModal('${escapeHtml(client.client_id)}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-[11px]">Remind</button>` : ""}
+                  <div class="inline-flex items-center gap-2.5 text-[11.5px] font-semibold">
+                    <button type="button" onclick="openNewInvoiceStudio('${escapeHtml(client.client_id)}')" class="text-[#0f2454] hover:text-indigo-600 hover:underline transition">+ Bill</button>
+                    <span class="text-slate-300">•</span>
+                    <button type="button" onclick="openPaymentModal('${escapeHtml(client.client_id)}', '')" class="text-emerald-700 hover:text-emerald-800 hover:underline transition">+ Pay</button>
+                    <span class="text-slate-300">•</span>
+                    <button type="button" onclick="openClientStatement('${escapeHtml(client.client_id)}')" class="text-slate-600 hover:text-[#0f2454] hover:underline transition">Ledger</button>
+                    ${totals.due > 0 ? `<span class="text-slate-300">•</span><button type="button" onclick="openPaymentReminderModal('${escapeHtml(client.client_id)}')" class="text-amber-700 hover:text-amber-800 hover:underline transition">Remind</button>` : ""}
                   </div>
                 </td>
               </tr>
@@ -2353,23 +2526,24 @@
       if (tbody) {
         tbody.innerHTML = filtered
           .map(({ inv, payInfo }) => {
-            const badge = payInfo.isPaid
-              ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Paid</span>`
-              : `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[10px] font-bold">Due</span>`;
+            const statusText = payInfo.isPaid
+              ? `<span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Paid</span>`
+              : `<span class="inline-flex items-center gap-1.5 text-rose-600 font-semibold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Due</span>`;
             return `
-              <tr class="hover:bg-slate-50">
+              <tr class="hover:bg-slate-50/90 transition whitespace-nowrap">
                 <td class="py-3 px-4 font-bold text-[#0f2454] tabular-nums">${escapeHtml(inv.invoice_id)}</td>
-                <td class="py-3 px-4 text-slate-600 tabular-nums">${formatDateDMY(inv.date)}</td>
-                <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(inv.client_name || "—")}</td>
-                <td class="py-3 px-4 text-right font-bold text-[#0f2454] tabular-nums">${formatINR(payInfo.net)}</td>
-                <td class="py-3 px-4 text-right font-semibold text-emerald-700 tabular-nums">${formatINR(payInfo.paid)}</td>
-                <td class="py-3 px-4 text-right font-bold ${payInfo.due > 0 ? "text-rose-600" : "text-slate-400"} tabular-nums">${formatINR(payInfo.due)}</td>
-                <td class="py-3 px-4 text-center">${badge}</td>
+                <td class="py-3 px-3.5 text-slate-600 tabular-nums">${formatDateDMY(inv.date)}</td>
+                <td class="py-3 px-3.5 font-semibold text-slate-900 max-w-[210px] truncate">${escapeHtml(inv.client_name || "—")}</td>
+                <td class="py-3 px-3.5 text-right font-semibold text-[#0f2454] tabular-nums">${formatINR(payInfo.net)}</td>
+                <td class="py-3 px-3.5 text-right font-semibold text-emerald-700 tabular-nums">${formatINR(payInfo.paid)}</td>
+                <td class="py-3 px-3.5 text-right font-semibold ${payInfo.due > 0 ? "text-rose-600" : "text-slate-400"} tabular-nums">${formatINR(payInfo.due)}</td>
+                <td class="py-3 px-3.5 text-center">${statusText}</td>
                 <td class="py-3 px-4 text-right no-print">
-                  <div class="inline-flex items-center gap-1.5">
-                    <button type="button" onclick="editExistingInvoice('${escapeHtml(inv.invoice_id)}', 'preview')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0f2454] font-semibold text-[11px]">View</button>
-                    <button type="button" onclick="editExistingInvoice('${escapeHtml(inv.invoice_id)}', 'edit')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0f2454] font-semibold text-[11px]">Edit</button>
-                    ${!payInfo.isPaid ? `<button type="button" onclick="openPaymentModal('${escapeHtml(inv.client_id)}', '${escapeHtml(inv.invoice_id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-[11px]">+ Pay</button>` : ""}
+                  <div class="inline-flex items-center gap-2 text-[11.5px] font-semibold">
+                    <button type="button" onclick="editExistingInvoice('${escapeHtml(inv.invoice_id)}', 'preview')" class="text-slate-600 hover:text-[#0f2454] hover:underline">View</button>
+                    <span class="text-slate-300">•</span>
+                    <button type="button" onclick="editExistingInvoice('${escapeHtml(inv.invoice_id)}', 'edit')" class="text-[#0f2454] hover:text-indigo-600 hover:underline">Edit</button>
+                    ${!payInfo.isPaid ? `<span class="text-slate-300">•</span><button type="button" onclick="openPaymentModal('${escapeHtml(inv.client_id)}', '${escapeHtml(inv.invoice_id)}')" class="text-emerald-700 hover:text-emerald-800 hover:underline">+ Pay</button>` : ""}
                   </div>
                 </td>
               </tr>
@@ -2429,13 +2603,16 @@
             const t = getPartyTotals(c);
             const active = c.client_id === state.selectedPartyId ? "bg-blue-50/70" : "";
             return `
-              <tr onclick="selectPartyDetail('${escapeHtml(c.client_id)}')" class="cursor-pointer hover:bg-slate-50 ${active}">
-                <td class="py-2.5 px-3.5 font-semibold text-[#0f2454]">${escapeHtml(c.name)}</td>
+              <tr onclick="selectPartyDetail('${escapeHtml(c.client_id)}')" class="cursor-pointer hover:bg-slate-50 whitespace-nowrap ${active}">
+                <td class="py-2.5 px-3.5 font-semibold text-[#0f2454] max-w-[190px] truncate">${escapeHtml(c.name)}</td>
                 <td class="py-2.5 px-3.5 text-slate-600 tabular-nums">${escapeHtml(c.phone || "—")}</td>
-                <td class="py-2.5 px-3.5 text-right font-bold ${t.due > 0 ? "text-rose-600" : "text-slate-600"} tabular-nums">${formatINR(t.due)}</td>
-                <td class="py-2.5 px-3.5 text-right no-print space-x-1">
-                  <button type="button" onclick="event.stopPropagation(); openClientModal('${escapeHtml(c.client_id)}')" class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold">Edit</button>
-                  <button type="button" onclick="event.stopPropagation(); deletePartySafely('${escapeHtml(c.client_id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-semibold">Delete</button>
+                <td class="py-2.5 px-3.5 text-right font-semibold ${t.due > 0 ? "text-rose-600" : "text-slate-600"} tabular-nums">${formatINR(t.due)}</td>
+                <td class="py-2.5 px-3.5 text-right no-print">
+                  <div class="inline-flex items-center gap-2 text-[11px] font-semibold">
+                    <button type="button" onclick="event.stopPropagation(); openClientModal('${escapeHtml(c.client_id)}')" class="text-[#0f2454] hover:underline">Edit</button>
+                    <span class="text-slate-300">•</span>
+                    <button type="button" onclick="event.stopPropagation(); deletePartySafely('${escapeHtml(c.client_id)}')" class="text-rose-600 hover:underline">Delete</button>
+                  </div>
                 </td>
               </tr>
             `;
@@ -2533,12 +2710,12 @@
                         (inv) => `
                   <div class="p-2 rounded-xl border border-slate-200 flex items-center justify-between">
                     <div>
-                      <div class="font-bold text-[#0f2454]">${escapeHtml(inv.invoice_id)}</div>
+                      <div class="font-bold text-[#0f2454] tabular-nums">${escapeHtml(inv.invoice_id)}</div>
                       <div class="text-[10px] text-slate-500">${formatDateDMY(inv.date)} • ${escapeHtml(inv.status)}</div>
                     </div>
                     <div class="flex items-center gap-2">
                       <span class="font-bold text-[#0f2454] tabular-nums">${formatINR(inv.net_total)}</span>
-                      <button type="button" onclick="editExistingInvoice('${escapeHtml(inv.invoice_id)}', 'preview')" class="px-2 py-0.5 rounded bg-blue-50 text-[#0f2454] font-semibold text-[10px]">View</button>
+                      <button type="button" onclick="editExistingInvoice('${escapeHtml(inv.invoice_id)}', 'preview')" class="text-[#0f2454] hover:underline font-semibold text-[11px]">View</button>
                     </div>
                   </div>`
                       )
@@ -2875,7 +3052,7 @@
               ${escapeHtml(it.dimension || "—")}
             </div>
           </td>
-          <td class="py-2 px-2.5 text-right">
+          <td class="py-2 px-2.5 text-right tabular-nums">
             <input
               type="number"
               step="0.01"
@@ -2885,7 +3062,7 @@
             />
             <span id="studioItemQtyMirror_${idx}" class="studio-clean-field ${isClean ? "" : "hidden"} text-slate-700">${it.qty}</span>
           </td>
-          <td class="py-2 px-2.5 text-right">
+          <td class="py-2 px-2.5 text-right tabular-nums">
             <input
               type="number"
               step="0.01"
@@ -2895,7 +3072,7 @@
             />
             <span id="studioItemRateMirror_${idx}" class="studio-clean-field ${isClean ? "" : "hidden"} text-slate-700">${formatINR(it.rate)}</span>
           </td>
-          <td id="studioItemTotalDesk_${idx}" class="py-2.5 px-3 text-right font-bold text-[#0f2454]">${formatINR(it.total)}</td>
+          <td id="studioItemTotalDesk_${idx}" class="py-2.5 px-3 text-right font-bold text-[#0f2454] tabular-nums">${formatINR(it.total)}</td>
           <td class="studio-edit-field ${isClean ? "hidden" : ""} py-2.5 px-2 text-center">
             <button type="button" onclick="removeStudioItemRow(${idx})" class="text-rose-500 hover:text-rose-700 font-bold">✕</button>
           </td>
@@ -2996,206 +3173,68 @@
     }
 
     async function downloadElementAsA4PDF(elementId, filenamePrefix) {
-      const el = document.getElementById(elementId);
-      if (!el || !window.html2canvas || !window.jspdf) {
+      const srcEl = document.getElementById(elementId);
+      if (!srcEl || !window.html2canvas || !window.jspdf) {
         window.print();
         return;
       }
-      showToast({ title: "Preparing Auto-Fit A4 PDF", subtitle: "Scaling layout to fit cleanly on 1 A4 page...", theme: "teal" });
-      const canvas = await window.html2canvas(el, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
-      const imgData = canvas.toDataURL("image/jpeg", 0.95);
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
-      const pageW = pdf.internal.pageSize.getWidth();
-      const pageH = pdf.internal.pageSize.getHeight();
-      const margin = 18;
-      const maxW = pageW - margin * 2;
-      const maxH = pageH - margin * 2;
-      const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
-      const renderW = canvas.width * ratio;
-      const renderH = canvas.height * ratio;
-      const offsetX = (pageW - renderW) / 2;
-      pdf.addImage(imgData, "JPEG", offsetX, margin, renderW, renderH);
-      pdf.save(`${filenamePrefix}_${getTodayISO()}.pdf`);
-      showToast({ title: "A4 PDF Downloaded", subtitle: "Ready to share on WhatsApp or print", theme: "emerald" });
-    }
+      showToast({ title: "Preparing Auto-Fit A4 PDF", subtitle: "Fitting full A4 width cleanly without clipping...", theme: "teal" });
 
-    async function downloadStudioInvoiceA4PDF() {
-      const prevMode = state.studioMode;
-      const invId = document.getElementById("invIdInput")?.value || "Invoice";
-      setStudioMode("preview");
-      setTimeout(async () => {
-        await downloadElementAsA4PDF("studioA4SheetWrapper", `CoolArt_${invId}`);
-        if (prevMode === "edit") setStudioMode("edit");
-      }, 100);
-    }
+      // Clone into an offscreen 794px A4 container with overflow:visible so no column or digit is ever clipped
+      const host = document.createElement("div");
+      host.style.position = "fixed";
+      host.style.left = "-9999px";
+      host.style.top = "0";
+      host.style.width = "794px";
+      host.style.background = "#ffffff";
+      host.style.zIndex = "-1";
 
-    function printStudioInvoiceA4() {
-      const prevMode = state.studioMode;
-      setStudioMode("preview");
-      setTimeout(() => {
-        window.print();
-        setStudioMode(prevMode);
-      }, 120);
-    }
+      const clone = srcEl.cloneNode(true);
+      clone.style.width = "794px";
+      clone.style.maxWidth = "794px";
+      clone.style.overflow = "visible";
+      clone.querySelectorAll(".no-print").forEach((el) => el.remove());
+      clone.querySelectorAll(".print-only-banner").forEach((el) => {
+        el.classList.remove("hidden");
+        el.style.display = "flex";
+      });
+      clone.querySelectorAll(".hidden.md\\:block").forEach((el) => {
+        el.classList.remove("hidden");
+        el.style.display = "block";
+      });
+      clone.querySelectorAll(".md\\:hidden").forEach((el) => el.remove());
+      clone.querySelectorAll(".overflow-x-auto, .overflow-hidden, .max-h-\\[380px\\]").forEach((box) => {
+        box.style.overflow = "visible";
+        box.style.maxHeight = "none";
+      });
+      host.appendChild(clone);
+      document.body.appendChild(host);
 
-    function shareStudioInvoiceWhatsApp() {
-      const invId = document.getElementById("invIdInput")?.value || "";
-      const dateStr = formatDateDMY(document.getElementById("invDateInput")?.value || "");
-      const cid = document.getElementById("invClientSelect")?.value;
-      const client = state.clients.find((c) => c.client_id === cid);
-      const netStr = document.getElementById("studioNetDisplay")?.textContent || "₹0.00";
-      const dueStr = document.getElementById("studioBalanceDisplay")?.textContent || "₹0.00";
-
-      const msg =
-        `नमस्ते *${client ? client.name : "Sir/Madam"}*,\n` +
-        `*CoolArt® — You Think, We Make*\n` +
-        `• Invoice No: *${invId}*\n` +
-        `• Date: *${dateStr}*\n` +
-        `• Total Amount: *${netStr}*\n` +
-        `• Balance Due: *${dueStr}*\n\n` +
-        `UPI Payment ID: *9458614610-2@ybl*\n` +
-        `Thank you for your business with CoolArt®!`;
-
-      const digits = client && client.phone ? client.phone.replace(/\D/g, "") : "";
-      const waPhone = digits.length === 10 ? "91" + digits : digits;
-      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
-      downloadStudioInvoiceA4PDF();
-    }
-
-    function saveInvoiceFromStudio(createAnother = false) {
-      const cid = document.getElementById("invClientSelect").value;
-      if (!cid) {
-        showToast({ title: "Select Party First", subtitle: "Please select a party before saving invoice", theme: "rose" });
-        return;
-      }
-      const client = state.clients.find((c) => c.client_id === cid);
-      const invId = document.getElementById("invIdInput").value.trim() || generateNextInvoiceId();
-      const date = document.getElementById("invDateInput").value || getTodayISO();
-      const dueDate = document.getElementById("invDueDateInput").value || "";
-      const status = document.getElementById("invStatusSelect").value;
-      const discount = round2(document.getElementById("invDiscountInput").value);
-      const gross = round2(state.studioItems.reduce((s, i) => s + round2(i.total), 0));
-      const net = Math.max(0, round2(gross - discount));
-      const jobCost = round2(document.getElementById("invJobCostInput").value);
-      const netProfit = Math.max(0, round2(net - jobCost));
-      const seva10 = round2(netProfit * 0.1);
-      const notes = document.getElementById("invNotesInput").value.trim();
-      const terms = document.getElementById("invTermsInput").value.trim();
-
-      const invoiceRecord = {
-        invoice_id: invId,
-        client_id: cid,
-        client_name: client ? client.name : "",
-        date,
-        due_date: dueDate,
-        gross_total: gross,
-        discount,
-        net_total: net,
-        job_cost: jobCost,
-        status,
-        notes,
-        terms
-      };
-
-      const existingIdx = state.invoices.findIndex((i) => i.invoice_id === (state.studioEditInvoiceId || invId));
-      if (existingIdx >= 0) {
-        state.invoices[existingIdx] = invoiceRecord;
-      } else {
-        state.invoices.unshift(invoiceRecord);
-      }
-
-      state.invoiceItems = state.invoiceItems.filter((it) => it.invoice_id !== invId);
-      const cleanItems = state.studioItems
-        .filter((it) => it.description.trim() || it.total > 0)
-        .map((it) => ({
-          invoice_id: invId,
-          description: it.description.trim() || "Commercial Service",
-          dimension: it.dimension.trim(),
-          qty: Number(it.qty) || 1,
-          rate: round2(it.rate),
-          total: round2(it.total)
-        }));
-      state.invoiceItems.push(...cleanItems);
-
-      const spotPaid = round2(document.getElementById("invSpotPaidInput").value);
-      if (spotPaid > 0) {
-        const payId = "PAY-" + Date.now().toString().slice(-6);
-        const mode = document.getElementById("invSpotModeInput").value;
-        const payRec = {
-          payment_id: payId,
-          client_id: cid,
-          client_name: client ? client.name : "",
-          invoice_id: invId,
-          date,
-          amount: spotPaid,
-          mode,
-          note: `Spot Payment against ${invId}`
-        };
-        state.payments.unshift(payRec);
-        pushToGoogleSheet({
-          action: "addPayment",
-          sheet: "Payments",
-          keyField: "Payment_ID",
-          row: {
-            Payment_ID: payId,
-            Payment_Date: date,
-            Client_ID: cid,
-            Client_Name: client ? client.name : "",
-            Invoice_ID: invId,
-            Amount_Paid: spotPaid,
-            Payment_Mode: mode,
-            Reference_Note: `Spot Payment against ${invId}`
-          }
+      try {
+        const canvas = await window.html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          width: 794,
+          windowWidth: 794
         });
-      }
-
-      pushToGoogleSheet({
-        action: "upsertInvoice",
-        sheet: "Invoice_Summary",
-        keyField: "Invoice_ID",
-        row: {
-          Invoice_ID: invId,
-          Date: date,
-          Client_ID: cid,
-          Client_Name: client ? client.name : "",
-          Gross_Amount: gross,
-          Discount_Amount: discount,
-          GST_Amount: 0,
-          Net_Total: net,
-          Work_Status: status,
-          Job_Cost: jobCost,
-          Net_Profit: netProfit,
-          "Hanuman_Bank_10%": seva10,
-          Due_Date: dueDate,
-          Notes: notes,
-          Terms: terms,
-          Cost_Items_JSON: JSON.stringify(state.internalCostItems || [])
-        },
-        itemRows: cleanItems.map((it, idx) => ({
-          Invoice_ID: invId,
-          Item_No: idx + 1,
-          Description: it.description,
-          Dimension: it.dimension,
-          Quantity: it.qty,
-          Unit_Rate: it.rate,
-          Total_Amount: it.total
-        }))
-      });
-
-      renderAllViews();
-      showToast({
-        title: `Invoice ${invId} Saved`,
-        subtitle: `${client ? client.name : ""} • ${formatINR(net)} synced to Sheet`,
-        theme: "navy",
-        actionLabel: "View A4",
-        onAction: () => editExistingInvoice(invId, "preview")
-      });
-
-      if (createAnother) {
-        openNewInvoiceStudio(cid);
-      } else {
-        editExistingInvoice(invId, "preview");
+        const imgData = canvas.toDataURL("image/jpeg", 0.96);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 16;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+        const renderW = canvas.width * ratio;
+        const renderH = canvas.height * ratio;
+        const offsetX = (pageW - renderW) / 2;
+        pdf.addImage(imgData, "JPEG", offsetX, margin, renderW, renderH);
+        pdf.save(`${filenamePrefix}_${getTodayISO()}.pdf`);
+        showToast({ title: "A4 PDF Downloaded", subtitle: "Full width fitted cleanly on 1 A4 page", theme: "emerald" });
+      } finally {
+        document.body.removeChild(host);
       }
     }
 
@@ -3318,13 +3357,13 @@
         tbody.innerHTML = list
           .map(
             (p) => `
-          <tr class="hover:bg-slate-50">
+          <tr class="hover:bg-slate-50 whitespace-nowrap">
             <td class="py-2.5 px-3.5 text-slate-600 tabular-nums">${formatDateDMY(p.date)}</td>
-            <td class="py-2.5 px-3.5 font-medium text-slate-700">${escapeHtml(p.payment_id)}</td>
-            <td class="py-2.5 px-3.5 font-semibold text-[#0f2454]">${escapeHtml(p.client_name || "—")}</td>
-            <td class="py-2.5 px-3.5 text-slate-600">${escapeHtml(p.invoice_id || "General")}</td>
+            <td class="py-2.5 px-3.5 font-medium text-slate-700 tabular-nums">${escapeHtml(p.payment_id)}</td>
+            <td class="py-2.5 px-3.5 font-semibold text-[#0f2454] max-w-[190px] truncate">${escapeHtml(p.client_name || "—")}</td>
+            <td class="py-2.5 px-3.5 text-slate-600 tabular-nums">${escapeHtml(p.invoice_id || "General")}</td>
             <td class="py-2.5 px-3.5 text-slate-600">${escapeHtml(p.mode)}</td>
-            <td class="py-2.5 px-3.5 text-right font-bold text-emerald-700 tabular-nums">${formatINR(p.amount)}</td>
+            <td class="py-2.5 px-3.5 text-right font-semibold text-emerald-700 tabular-nums">${formatINR(p.amount)}</td>
           </tr>`
           )
           .join("");
@@ -3393,7 +3432,7 @@
       switchView("expenses");
     }
 
-    /* ---------- Official Statement ---------- */
+    /* ---------- Official Statement (Exact Dark Midnight-Navy Banner Header) ---------- */
     function openClientStatement(clientId) {
       populateStatementClientDropdown(clientId);
       switchView("officialStatement");
@@ -3443,32 +3482,41 @@
         .map((e) => {
           running = round2(running + e.debit - e.credit);
           return `
-            <tr class="border-b border-slate-200">
-              <td class="py-2 px-3">${formatDateDMY(e.date)}</td>
-              <td class="py-2 px-3 font-semibold text-[#0f2454]">${escapeHtml(e.ref)}</td>
-              <td class="py-2 px-3">${escapeHtml(e.desc)}</td>
-              <td class="py-2 px-3 text-right tabular-nums">${e.debit ? formatINR(e.debit) : "—"}</td>
-              <td class="py-2 px-3 text-right text-emerald-700 tabular-nums">${e.credit ? formatINR(e.credit) : "—"}</td>
-              <td class="py-2 px-3 text-right font-bold text-[#0f2454] tabular-nums">${formatINR(running)}</td>
+            <tr class="border-b border-slate-200 align-top">
+              <td class="py-2 px-2.5 whitespace-nowrap tabular-nums">${formatDateDMY(e.date)}</td>
+              <td class="py-2 px-2.5 font-semibold text-[#0f2454] whitespace-nowrap tabular-nums">${escapeHtml(e.ref)}</td>
+              <td class="py-2 px-2.5 text-slate-700 leading-snug">${escapeHtml(e.desc)}</td>
+              <td class="py-2 px-2.5 text-right whitespace-nowrap tabular-nums">${e.debit ? formatINR(e.debit) : "—"}</td>
+              <td class="py-2 px-2.5 text-right text-emerald-700 whitespace-nowrap tabular-nums">${e.credit ? formatINR(e.credit) : "—"}</td>
+              <td class="py-2 px-2.5 text-right font-bold text-[#0f2454] whitespace-nowrap tabular-nums">${formatINR(running)}</td>
             </tr>`;
         })
         .join("");
 
       sheet.innerHTML = `
-        <div class="space-y-4 text-xs">
-          <div class="flex flex-wrap justify-between items-start gap-3 pb-3 border-b-2 border-[#0f2454]">
-            <div class="flex items-center gap-3">
-              <img src="cool art logo_2.png" onerror="this.onerror=null;this.src='cool art logo.png';" alt="CoolArt®" class="h-8 object-contain" />
-              <div class="border-l border-blue-200 pl-3">
-                <div class="font-bold text-[#0f2454]">CoolArt® • You Think, We Make</div>
-                <div class="text-[11px] text-slate-500">Commercial Account Statement</div>
-              </div>
+        <!-- Dark Midnight-Navy Rounded Banner Header (Exact Screenshot Style) -->
+        <div class="bg-[#0b162c] text-white px-5 sm:px-7 py-4 sm:py-5 flex flex-row justify-between items-center gap-4">
+          <div class="flex items-center gap-3.5 sm:gap-4">
+            <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-7 sm:h-9 object-contain shrink-0" />
+            <div class="w-px h-9 bg-slate-600/75 shrink-0"></div>
+            <div>
+              <div class="text-xs sm:text-[15px] font-extrabold uppercase tracking-wider text-white leading-tight">COMMERCIAL ACCOUNTS DIVISION</div>
+              <div class="text-[10.5px] sm:text-xs text-slate-300 mt-0.5">Branding • Signage • Large-Format Fabrication</div>
             </div>
-            <div class="text-right">
-              <div class="font-bold text-sm text-[#0f2454]">${escapeHtml(client.name)}</div>
-              <div class="text-slate-500">${escapeHtml(client.phone || "")} • ${escapeHtml(client.address || "")}</div>
-              <div class="text-slate-500">Generated: ${formatDateDMY(getTodayISO())}</div>
-            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
+              OFFICIAL LEDGER STATEMENT
+            </span>
+            <div class="mt-1 text-base sm:text-lg font-extrabold text-white tracking-tight">${escapeHtml(client.name)}</div>
+            <div class="mt-0.5 text-[11px] text-slate-300 tabular-nums">Date: <span class="font-bold text-white">${formatDateDMY(getTodayISO())}</span></div>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-7 space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
+            <div><span class="font-bold text-[#0f2454]">BILLED TO (CLIENT / ENTITY):</span> ${escapeHtml(client.name)} ${client.phone ? `• Mobile: <strong>${escapeHtml(client.phone)}</strong>` : ""}</div>
+            <div>${escapeHtml(client.address || "Main Market, Nahal, Atrauli, Dist. Aligarh (U.P.)")}</div>
           </div>
 
           <div class="grid grid-cols-3 gap-3 text-center tabular-nums">
@@ -3478,19 +3526,31 @@
           </div>
 
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-left border-collapse table-fixed">
               <thead>
-                <tr class="bg-[#0f2454] text-white uppercase text-[10px]">
-                  <th class="py-2 px-3">Date</th>
-                  <th class="py-2 px-3">Ref #</th>
-                  <th class="py-2 px-3">Particulars</th>
-                  <th class="py-2 px-3 text-right">Billed (₹)</th>
-                  <th class="py-2 px-3 text-right">Cleared (₹)</th>
-                  <th class="py-2 px-3 text-right">Balance (₹)</th>
+                <tr class="bg-[#0f2454] text-white uppercase text-[10px] whitespace-nowrap">
+                  <th class="py-2 px-2.5 w-[13%]">Date</th>
+                  <th class="py-2 px-2.5 w-[19%]">Ref #</th>
+                  <th class="py-2 px-2.5 w-[32%]">Particulars</th>
+                  <th class="py-2 px-2.5 text-right w-[12%]">Billed (₹)</th>
+                  <th class="py-2 px-2.5 text-right w-[12%]">Cleared (₹)</th>
+                  <th class="py-2 px-2.5 text-right w-[12%]">Balance (₹)</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml || `<tr><td colspan="6" class="py-4 text-center text-slate-400">No ledger transactions yet</td></tr>`}</tbody>
             </table>
+          </div>
+
+          <div class="pt-3 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
+            <div class="flex items-center gap-1.5">
+              <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain" />
+              <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span>Powered by</span>
+              <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 object-contain" />
+              <span>• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
+            </div>
           </div>
         </div>
       `;
@@ -3521,12 +3581,12 @@
         tbody.innerHTML = state.expenses
           .map(
             (e) => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-4">${formatDateDMY(e.date)}</td>
+          <tr class="hover:bg-slate-50 whitespace-nowrap">
+            <td class="py-2.5 px-4 tabular-nums">${formatDateDMY(e.date)}</td>
             <td class="py-2.5 px-4 font-semibold text-[#0f2454]">${escapeHtml(e.category)}</td>
-            <td class="py-2.5 px-4 text-slate-600">${escapeHtml(e.description || "—")}</td>
+            <td class="py-2.5 px-4 text-slate-600 max-w-[260px] truncate">${escapeHtml(e.description || "—")}</td>
             <td class="py-2.5 px-4 text-slate-500">${escapeHtml(e.mode)}</td>
-            <td class="py-2.5 px-4 text-right font-bold text-rose-600 tabular-nums">${formatINR(e.amount)}</td>
+            <td class="py-2.5 px-4 text-right font-semibold text-rose-600 tabular-nums">${formatINR(e.amount)}</td>
           </tr>`
           )
           .join("");
@@ -3675,14 +3735,14 @@
         tbody.innerHTML = rows
           .map(
             (r) => `
-          <tr class="hover:bg-amber-50/30">
+          <tr class="hover:bg-amber-50/30 whitespace-nowrap">
             <td class="py-2.5 px-4 tabular-nums">${formatDateDMY(r.date)}</td>
-            <td class="py-2.5 px-4 font-semibold text-[#0f2454]">${escapeHtml(r.purpose)}</td>
-            <td class="py-2.5 px-4 text-right tabular-nums">${r.billAmt !== null ? formatINR(r.billAmt) : "—"}</td>
-            <td class="py-2.5 px-4 text-right text-amber-800 tabular-nums">${r.jobCost !== null ? formatINR(r.jobCost) : "—"}</td>
-            <td class="py-2.5 px-4 text-right text-emerald-700 font-semibold tabular-nums">${r.netProfit !== null ? formatINR(r.netProfit) : "—"}</td>
-            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.isCredit ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-600"}">${r.type}</span></td>
-            <td class="py-2.5 px-4 text-right font-bold tabular-nums ${r.isCredit ? "text-emerald-700" : "text-rose-600"}">${r.isCredit ? "+" : "-"}${formatINR(r.amount)}</td>
+            <td class="py-2.5 px-4 font-semibold text-[#0f2454] max-w-[230px] truncate">${escapeHtml(r.purpose)}</td>
+            <td class="py-2.5 px-3.5 text-right tabular-nums">${r.billAmt !== null ? formatINR(r.billAmt) : "—"}</td>
+            <td class="py-2.5 px-3.5 text-right text-amber-800 tabular-nums">${r.jobCost !== null ? formatINR(r.jobCost) : "—"}</td>
+            <td class="py-2.5 px-3.5 text-right text-emerald-700 font-semibold tabular-nums">${r.netProfit !== null ? formatINR(r.netProfit) : "—"}</td>
+            <td class="py-2.5 px-3.5"><span class="text-[11px] font-semibold ${r.isCredit ? "text-emerald-700" : "text-rose-600"}">${r.type}</span></td>
+            <td class="py-2.5 px-4 text-right font-semibold tabular-nums ${r.isCredit ? "text-emerald-700" : "text-rose-600"}">${r.isCredit ? "+" : "-"}${formatINR(r.amount)}</td>
           </tr>`
           )
           .join("");
