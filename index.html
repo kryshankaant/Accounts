@@ -2046,6 +2046,15 @@
               discount: discount,
               net_total: net,
               job_cost: round2(pickField(r, ["Job_Cost", "Internal_Cost", "job_cost"], 0)),
+              cost_items: (() => {
+                try {
+                  const rawJson = pickField(r, ["Cost_Items_JSON", "cost_items"], "");
+                  const parsed = typeof rawJson === "string" && rawJson ? JSON.parse(rawJson) : rawJson;
+                  return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                  return [];
+                }
+              })(),
               status: String(pickField(r, ["Work_Status", "Status", "status"], "Delivered / Completed")).trim(),
               notes: String(pickField(r, ["Notes", "notes"], "")).trim(),
               terms: String(pickField(r, ["Terms", "terms"], "")).trim()
@@ -2890,7 +2899,12 @@
         ? matchedItems.map((it) => ({ ...it }))
         : [{ description: "Commercial Design & Print Work", dimension: "", qty: 1, rate: round2(inv.gross_total || inv.net_total), total: round2(inv.gross_total || inv.net_total) }];
 
-      state.internalCostItems = inv.job_cost > 0 ? [{ label: "Material & Production Cost", cost: round2(inv.job_cost) }] : [{ label: "", cost: 0 }];
+      state.internalCostItems =
+        Array.isArray(inv.cost_items) && inv.cost_items.length
+          ? inv.cost_items.map((c) => ({ label: c.label || "", cost: round2(c.cost) }))
+          : inv.job_cost > 0
+          ? [{ label: "Material & Production Cost", cost: round2(inv.job_cost) }]
+          : [{ label: "", cost: 0 }];
 
       const matchedClient = state.clients.find(
         (c) => c.client_id === inv.client_id || (inv.client_name && c.name.toLowerCase() === inv.client_name.toLowerCase())
@@ -3215,6 +3229,9 @@
       const gross = round2(state.studioItems.reduce((s, i) => s + round2(i.total), 0));
       const net = Math.max(0, round2(gross - discount));
       const jobCost = round2(document.getElementById("invJobCostInput").value);
+      const cleanCostItems = state.internalCostItems
+        .filter((r) => (r.label && r.label.trim()) || round2(r.cost) > 0)
+        .map((r) => ({ label: (r.label || "Cost Item").trim(), cost: round2(r.cost) }));
       const profit = round2(net - jobCost);
       const seva10 = round2(Math.max(0, profit) * 0.1);
       const notes = document.getElementById("invNotesInput").value.trim();
@@ -3230,6 +3247,7 @@
         discount,
         net_total: net,
         job_cost: jobCost,
+        cost_items: cleanCostItems,
         status,
         notes,
         terms
@@ -3306,7 +3324,8 @@
           "Hanuman_Bank_10%": seva10,
           Due_Date: dueDate,
           Notes: notes,
-          Terms: terms
+          Terms: terms,
+          Cost_Items_JSON: JSON.stringify(cleanCostItems)
         },
         itemRows: cleanItems.map((it, idx) => ({
           Invoice_ID: invId,
