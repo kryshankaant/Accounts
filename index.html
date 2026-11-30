@@ -676,25 +676,6 @@
           </div>
         </div>
 
-        <!-- Print-Only Branded Dark Banner Header -->
-        <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
-              <div class="w-px h-9 bg-slate-600/70"></div>
-              <div>
-                <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
-                <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
-              </div>
-            </div>
-            <div class="text-right">
-              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SALES REGISTER</span>
-              <div class="text-base font-extrabold text-white mt-1">All Commercial Invoices</div>
-              <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="siPrintDateSpan"></span></div>
-            </div>
-          </div>
-        </div>
-
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="rounded-2xl p-3.5 bg-white border border-slate-200/90 shadow-sm">
             <div class="text-[10px] font-bold uppercase text-slate-500">Filtered Bills</div>
@@ -777,28 +758,30 @@
             <button type="button" onclick="openClientModal()" class="px-4 py-2 rounded-xl bg-[#0f2454] hover:bg-[#17357a] text-white text-xs font-semibold shadow-sm">
               + Create Party
             </button>
+            <button type="button" onclick="downloadElementAsA4PDF('allPartyPrintArea', 'CoolArt_Parties_Directory')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              ↓ A4 PDF
+            </button>
             <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0f2454]">
-              Print / A4 Report
+              Print A4
             </button>
           </div>
         </div>
 
+        <div id="allPartyPrintArea" class="space-y-4">
         <!-- Print-Only Branded Dark Banner Header -->
-        <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
-              <div class="w-px h-9 bg-slate-600/70"></div>
-              <div>
-                <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
-                <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
-              </div>
+        <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
+          <div class="flex items-center gap-4">
+            <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+            <div class="w-px h-9 bg-slate-600/70"></div>
+            <div>
+              <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+              <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
             </div>
-            <div class="text-right">
-              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">PARTIES DIRECTORY</span>
-              <div class="text-base font-extrabold text-white mt-1">Client Accounts Summary</div>
-              <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="partyPrintDateSpan"></span></div>
-            </div>
+          </div>
+          <div class="text-right">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">PARTIES DIRECTORY</span>
+            <div class="text-base font-extrabold text-white mt-1">Client Accounts Summary</div>
+            <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="partyPrintDateSpan"></span></div>
           </div>
         </div>
 
@@ -849,6 +832,7 @@
           <div class="lg:col-span-5 no-print">
             <div id="allPartyDetailPane" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4"></div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -1432,28 +1416,30 @@
             <button type="button" onclick="openExpenseModal()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm">
               + Create Expense
             </button>
+            <button type="button" onclick="downloadElementAsA4PDF('expensesPrintArea', 'CoolArt_Office_Expenses')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              ↓ A4 PDF
+            </button>
             <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0f2454]">
-              Print / A4 Report
+              Print A4
             </button>
           </div>
         </div>
 
+        <div id="expensesPrintArea" class="space-y-4">
         <!-- Print-Only Branded Dark Banner Header -->
-        <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
-              <div class="w-px h-9 bg-slate-600/70"></div>
-              <div>
-                <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
-                <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
-              </div>
+        <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
+          <div class="flex items-center gap-4">
+            <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
+            <div class="w-px h-9 bg-slate-600/70"></div>
+            <div>
+              <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
+              <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
             </div>
-            <div class="text-right">
-              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">EXPENSE REGISTER</span>
-              <div class="text-base font-extrabold text-white mt-1">Office &amp; Operating Overheads</div>
-              <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="expPrintDateSpan"></span></div>
-            </div>
+          </div>
+          <div class="text-right">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">EXPENSE REGISTER</span>
+            <div class="text-base font-extrabold text-white mt-1">Office &amp; Operating Overheads</div>
+            <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="expPrintDateSpan"></span></div>
           </div>
         </div>
 
@@ -1474,6 +1460,7 @@
               <tbody id="expensesTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
+        </div>
         </div>
       </section>
 
@@ -1577,25 +1564,6 @@
             <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SEVA LEDGER</span>
             <div class="text-base font-extrabold text-white mt-1">Hanuman Ji Ka Bank (10%)</div>
             <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="hbPrintDateSpan"></span></div>
-          </div>
-        </div>
-
-        <!-- Print-Only Branded Dark Banner Header -->
-        <div class="hidden print:block rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 mb-3">
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
-              <div class="w-px h-9 bg-slate-600/70"></div>
-              <div>
-                <div class="text-sm font-extrabold uppercase tracking-wider text-white">COMMERCIAL ACCOUNTS DIVISION</div>
-                <div class="text-[11px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
-              </div>
-            </div>
-            <div class="text-right">
-              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SEVA LEDGER</span>
-              <div class="text-base font-extrabold text-white mt-1">Hanuman Ji Ka Bank (10%)</div>
-              <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="hbPrintDateSpan"></span></div>
-            </div>
           </div>
         </div>
 
