@@ -3087,57 +3087,189 @@
       syncStudioHeaderMirrors();
     }
 
-    function toggleMarkFullyPaid() {
-      const checked = document.getElementById("invMarkFullyPaidCheck").checked;
-      const gross = round2(state.studioItems.reduce((s, i) => s + round2(i.total), 0));
-      const disc = round2(document.getElementById("invDiscountInput").value);
-      const net = Math.max(0, round2(gross - disc));
-      if (checked) {
-        document.getElementById("invSpotPaidInput").value = net;
-        showToast({ title: "Full Paid Selected", subtitle: `${formatINR(net)} ready to record`, theme: "emerald" });
-      }
-      recalcStudioTotals();
+    function downloadStudioInvoiceA4PDF() {
+      const prevMode = state.studioMode;
+      setStudioMode("preview");
+      const invId = (document.getElementById("invIdInput")?.value || "INV").trim();
+      setTimeout(async () => {
+        try {
+          await downloadElementAsA4PDF("studioA4SheetWrapper", `CoolArt_${invId}`);
+        } finally {
+          setStudioMode(prevMode);
+        }
+      }, 80);
     }
 
-    function recalcStudioTotals() {
-      const gross = round2(state.studioItems.reduce((s, i) => s + round2(i.total), 0));
-      const disc = round2(document.getElementById("invDiscountInput")?.value || 0);
-      const net = Math.max(0, round2(gross - disc));
-      const spotPaid = round2(document.getElementById("invSpotPaidInput")?.value || 0);
-      const jobCost = round2(document.getElementById("invJobCostInput")?.value || 0);
+    function printStudioInvoiceA4() {
+      const prevMode = state.studioMode;
+      setStudioMode("preview");
+      setTimeout(() => {
+        window.print();
+        setStudioMode(prevMode);
+      }, 120);
+    }
 
+    function shareStudioInvoiceWhatsApp() {
+      const cid = document.getElementById("invClientSelect")?.value;
+      const client = state.clients.find((c) => c.client_id === cid);
       const invId = (document.getElementById("invIdInput")?.value || "").trim();
-      const priorReceipts = state.payments
-        .filter((p) => p.invoice_id === invId)
-        .reduce((s, p) => s + round2(p.amount), 0);
+      const dateStr = formatDateDMY(document.getElementById("invDateInput")?.value || getTodayISO());
+      const net = document.getElementById("studioNetDisplay")?.textContent || "₹0.00";
+      const bal = document.getElementById("studioBalanceDisplay")?.textContent || "₹0.00";
 
-      const totalPaid = round2(priorReceipts + spotPaid);
-      const balance = round2(net - totalPaid);
+      const msg =
+        `नमस्ते ${client ? "*" + client.name + "*" : "Sir/Madam"},\n` +
+        `*CoolArt® — Commercial Accounts Division*\n` +
+        `आपका कमर्शियल इनवॉइस विवरण:\n` +
+        `• Invoice No: *${invId}*\n` +
+        `• Date: *${dateStr}*\n` +
+        `• Total Amount: *${net}*\n` +
+        `• Balance Due: *${bal}*\n\n` +
+        `UPI Payment ID: *9458614610-2@ybl*\n` +
+        `धन्यवाद!`;
+
+      const digits = client && client.phone ? client.phone.replace(/\D/g, "") : "";
+      const waPhone = digits.length === 10 ? "91" + digits : digits;
+      window.open(
+        waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`,
+        "_blank"
+      );
+      downloadStudioInvoiceA4PDF();
+    }
+
+    function saveInvoiceFromStudio(createAnother = false) {
+      const cid = document.getElementById("invClientSelect").value;
+      if (!cid) {
+        showToast({ title: "Select Party First", subtitle: "Please select a Party / Client before saving", theme: "rose" });
+        return;
+      }
+      const client = state.clients.find((c) => c.client_id === cid);
+      const invId = document.getElementById("invIdInput").value.trim() || generateNextInvoiceId();
+      const date = document.getElementById("invDateInput").value || getTodayISO();
+      const dueDate = document.getElementById("invDueDateInput").value || "";
+      const status = document.getElementById("invStatusSelect").value;
+      const discount = round2(document.getElementById("invDiscountInput").value);
+      const gross = round2(state.studioItems.reduce((s, i) => s + round2(i.total), 0));
+      const net = Math.max(0, round2(gross - discount));
+      const jobCost = round2(document.getElementById("invJobCostInput").value);
       const profit = round2(net - jobCost);
-      const seva = round2(Math.max(0, profit) * 0.1);
+      const seva10 = round2(Math.max(0, profit) * 0.1);
+      const notes = document.getElementById("invNotesInput").value.trim();
+      const terms = document.getElementById("invTermsInput").value.trim();
 
-      document.getElementById("studioGrossDisplay").textContent = formatINR(gross);
-      document.getElementById("studioNetDisplay").textContent = formatINR(net);
-      document.getElementById("studioBalanceDisplay").textContent = formatINR(balance);
-      document.getElementById("a4TopBalanceDueDisplay").textContent = formatINR(balance);
-      document.getElementById("studioProfitDisplay").textContent = formatINR(profit);
-      document.getElementById("studioSevaDisplay").textContent = formatINR(seva);
+      const invoiceRecord = {
+        invoice_id: invId,
+        client_id: cid,
+        client_name: client ? client.name : "",
+        date,
+        due_date: dueDate,
+        gross_total: gross,
+        discount,
+        net_total: net,
+        job_cost: jobCost,
+        status,
+        notes,
+        terms
+      };
 
-      const discMirror = document.getElementById("invDiscountCleanMirror");
-      if (discMirror) discMirror.textContent = "- " + formatINR(disc);
-
-      const paidMirror = document.getElementById("studioTotalPaidCleanMirror");
-      if (paidMirror) paidMirror.textContent = formatINR(totalPaid);
-
-      const logEl = document.getElementById("studioClearedReceiptsLog");
-      if (logEl) {
-        const list = state.payments.filter((p) => p.invoice_id === invId);
-        logEl.innerHTML = list.length
-          ? `Cleared: ${list.map((p) => `${formatDateDMY(p.date)} (${formatINR(p.amount)})`).join(", ")}`
-          : "";
+      const existingIdx = state.invoices.findIndex((i) => i.invoice_id === (state.studioEditInvoiceId || invId));
+      if (existingIdx >= 0) {
+        state.invoices[existingIdx] = invoiceRecord;
+      } else {
+        state.invoices.unshift(invoiceRecord);
       }
 
-      syncStudioHeaderMirrors();
+      state.invoiceItems = state.invoiceItems.filter((it) => it.invoice_id !== invId);
+      const cleanItems = state.studioItems
+        .filter((it) => it.description.trim() || it.total > 0)
+        .map((it) => ({
+          invoice_id: invId,
+          description: it.description.trim() || "Commercial Service",
+          dimension: it.dimension.trim(),
+          qty: Number(it.qty) || 1,
+          rate: round2(it.rate),
+          total: round2(it.total)
+        }));
+      state.invoiceItems.push(...cleanItems);
+
+      const spotPaid = round2(document.getElementById("invSpotPaidInput").value);
+      if (spotPaid > 0) {
+        const payId = "PAY-" + Date.now().toString().slice(-6);
+        const payMode = document.getElementById("invSpotModeInput").value;
+        const payRec = {
+          payment_id: payId,
+          client_id: cid,
+          client_name: client ? client.name : "",
+          invoice_id: invId,
+          date,
+          amount: spotPaid,
+          mode: payMode,
+          note: `Spot Payment against ${invId}`
+        };
+        state.payments.unshift(payRec);
+        pushToGoogleSheet({
+          action: "addPayment",
+          sheet: "Payments",
+          keyField: "Payment_ID",
+          row: {
+            Payment_ID: payId,
+            Payment_Date: date,
+            Client_ID: cid,
+            Client_Name: client ? client.name : "",
+            Invoice_ID: invId,
+            Amount_Paid: spotPaid,
+            Payment_Mode: payMode,
+            Reference_Note: `Spot Payment against ${invId}`
+          }
+        });
+      }
+
+      pushToGoogleSheet({
+        action: "upsertInvoice",
+        sheet: "Invoice_Summary",
+        keyField: "Invoice_ID",
+        row: {
+          Invoice_ID: invId,
+          Date: date,
+          Client_ID: cid,
+          Client_Name: client ? client.name : "",
+          Gross_Amount: gross,
+          Discount_Amount: discount,
+          GST_Amount: 0,
+          Net_Total: net,
+          Work_Status: status,
+          Job_Cost: jobCost,
+          Net_Profit: profit,
+          "Hanuman_Bank_10%": seva10,
+          Due_Date: dueDate,
+          Notes: notes,
+          Terms: terms
+        },
+        itemRows: cleanItems.map((it, idx) => ({
+          Invoice_ID: invId,
+          Item_No: idx + 1,
+          Description: it.description,
+          Dimension: it.dimension,
+          Quantity: it.qty,
+          Unit_Rate: it.rate,
+          Total_Amount: it.total
+        }))
+      });
+
+      renderAllViews();
+      showToast({
+        title: `Invoice ${invId} Saved`,
+        subtitle: `${client ? client.name : ""} • ${formatINR(net)} synced to Sheet`,
+        theme: "emerald",
+        actionLabel: "View A4",
+        onAction: () => editExistingInvoice(invId, "preview")
+      });
+
+      if (createAnother) {
+        openNewInvoiceStudio(cid);
+      } else {
+        switchView("salesInvoices");
+      }
     }
 
     async function downloadElementAsA4PDF(elementId, filenamePrefix) {
