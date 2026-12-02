@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoolArt® — Enterprise Commercial Billing & Cloud Ledger (v11.6 Final)</title>
+  <title>CoolArt® — Enterprise Commercial Billing & Cloud Ledger (v11.7 Final)</title>
   <link rel="icon" type="image/png" href="fevicon.png" />
+  <link rel="apple-touch-icon" href="fevicon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f2454" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CoolArt®" />
 
   <!-- Clean, Simple & Refined DM Sans + Inter Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -91,13 +97,11 @@
       font-family: 'Inter', 'DM Sans', sans-serif;
     }
 
-    /* Subtle KPI Card Tint Pattern */
     .kpi-soft-pattern {
       background-image: radial-gradient(rgba(15, 36, 84, 0.05) 1px, transparent 1px);
       background-size: 12px 12px;
     }
 
-    /* Security PIN Lock Screen Architectural Navy Pattern */
     .login-lock-pattern {
       background-color: #0a1938;
       background-image:
@@ -108,7 +112,6 @@
       background-size: 100% 100%, 18px 18px, 36px 36px, 36px 36px;
     }
 
-    /* Shining Metallic Silver Digital Clock in Sidebar */
     .silver-digital-clock {
       background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 48%, #94a3b8 100%);
       -webkit-background-clip: text;
@@ -117,7 +120,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* A4 Sheet Dimensions on Screen */
     .a4-paper-frame {
       width: 100%;
       max-width: 794px;
@@ -126,7 +128,6 @@
       background: #ffffff;
     }
 
-    /* Snackbar Pop Animation */
     @keyframes snackbarSlideUp {
       0% { opacity: 0; transform: translateY(16px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -135,13 +136,11 @@
       animation: snackbarSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Print / PDF Styles for Clean A4 Output */
     @page {
       size: A4 portrait;
       margin: 10mm;
@@ -301,7 +300,6 @@
 
     <!-- Scrollable Navigation -->
     <div class="flex-1 overflow-y-auto px-3 py-2 space-y-4">
-      <!-- GENERAL Section -->
       <div>
         <div class="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-300/75">GENERAL</div>
         <nav class="space-y-1 text-xs font-medium">
@@ -318,7 +316,6 @@
             <svg class="w-3.5 h-3.5 text-blue-300/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </button>
 
-          <!-- Sales -->
           <div>
             <button type="button" id="nav-salesInvoices" onclick="toggleSalesSubmenu()" class="nav-pill w-full flex items-center justify-between px-3.5 py-2.5 rounded-full text-blue-100 hover:bg-white/10 transition">
               <span class="flex items-center gap-2.5">
@@ -333,7 +330,6 @@
             </div>
           </div>
 
-          <!-- Purchases -->
           <div>
             <button type="button" onclick="togglePurchasesSubmenu()" class="nav-pill w-full flex items-center justify-between px-3.5 py-2.5 rounded-full text-blue-100 hover:bg-white/10 transition">
               <span class="flex items-center gap-2.5">
@@ -349,7 +345,6 @@
         </nav>
       </div>
 
-      <!-- ACCOUNTING SOLUTIONS Section -->
       <div>
         <div class="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-300/75">ACCOUNTING SOLUTIONS</div>
         <nav class="space-y-1 text-xs font-medium">
@@ -380,29 +375,29 @@
     <div class="p-3 border-t border-blue-900/80 bg-[#0b1b40] space-y-2">
       <div class="rounded-2xl bg-gradient-to-b from-[#152f6b] to-[#0d1f49] border border-blue-700/60 p-3 text-center shadow-inner">
         <div id="sbDigitalClockTime" class="silver-digital-clock text-lg font-extrabold tracking-wider">12:00:00 PM</div>
-        <div id="sbDigitalClockDayDate" class="text-[10px] font-medium text-blue-200 mt-0.5">Monday • 30-11-2026</div>
+        <div id="sbDigitalClockDayDate" class="text-[10px] font-medium text-blue-200 mt-0.5">Wednesday • 02-12-2026</div>
       </div>
       <div class="text-center text-[10px] text-blue-300/75 font-medium">
-        Build v11.6 Final • Updated 30-11-2026
+        Build v11.7 • Updated 02 Dec 2026
       </div>
     </div>
   </aside>
 
   <!-- ==================== MAIN CONTENT SHELL ==================== -->
-  <div id="mainShell" class="flex-1 flex flex-col min-h-screen lg:ml-[260px] pb-12 w-full">
+  <div id="mainShell" class="flex-1 flex flex-col min-h-screen lg:ml-[260px] pb-16 w-full">
 
     <!-- Top Deep Navy Brand Header -->
     <header id="topBrandHeader" class="sticky top-0 z-30 bg-[#0f2454] border-b border-blue-900/90 text-white">
       <div class="max-w-[1260px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-        <!-- Left: Mobile 3-Line Hamburger Icon + White CoolArt® Logo -->
+        <!-- Left: Mobile 3-Line Hamburger Icon (No Box) + White CoolArt® Logo -->
         <div class="flex items-center gap-3">
           <button
             type="button"
             onclick="openMobileSidebar()"
             aria-label="Open Menu"
-            class="lg:hidden p-2 -ml-1 rounded-xl bg-blue-900/80 hover:bg-blue-800 text-white border border-blue-700/80 transition"
+            class="lg:hidden p-1.5 -ml-1 text-white hover:text-blue-200 transition focus:outline-none"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -415,27 +410,18 @@
           />
         </div>
 
-        <!-- Right: Sync Sheet + Lock Button -->
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="syncFromGoogleSheet(true)"
-            title="Sync Live Google Sheet"
-            class="px-3 py-1.5 rounded-full bg-blue-900/90 hover:bg-blue-800 border border-blue-700 text-emerald-300 text-[11px] font-semibold transition flex items-center gap-1.5"
-          >
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span>↻ Sync</span>
-          </button>
+        <!-- Right: Lock Icon (No Box) -->
+        <div class="flex items-center">
           <button
             type="button"
             onclick="lockWorkspace()"
             title="Lock Workspace"
-            class="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-blue-900/90 hover:bg-blue-800 border border-blue-700 text-blue-100 text-[11px] font-semibold transition flex items-center gap-1.5"
+            aria-label="Lock Workspace"
+            class="p-1.5 text-amber-300 hover:text-amber-200 transition flex items-center gap-1.5 focus:outline-none"
           >
-            <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
-            <span class="hidden sm:inline">Lock</span>
           </button>
         </div>
       </div>
@@ -447,10 +433,7 @@
       <!-- ==================== 1. DASHBOARD VIEW ==================== -->
       <section id="view-dashboard" class="space-y-3.5 sm:space-y-5">
 
-        <!-- Top 3-Zone Grid: Action Card (2 cols) + Laxmi-Narayan Card (1 col) + Hanuman Bank Card (1 col) -->
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-
-          <!-- Zone A (Spans 2 Columns): Quick Actions + Total Clients -->
           <div class="lg:col-span-2 bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-sm flex flex-col justify-between">
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="openNewInvoiceStudio()" class="py-2 sm:py-2.5 px-3 rounded-full bg-[#0f2454] hover:bg-[#17357a] text-white text-xs font-semibold shadow-sm transition text-center">
@@ -472,9 +455,7 @@
             </div>
           </div>
 
-          <!-- Compact 2-Col Sacred Cards Wrapper -->
           <div class="lg:col-span-2 grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
-            <!-- Zone B: Laxmi-Narayan Card -->
             <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50/95 via-orange-50/70 to-yellow-50/95 border border-amber-200/90 shadow-sm flex items-stretch h-[96px] sm:h-[116px]">
               <div class="w-1/2 bg-white/85 border-r border-amber-200/70 p-1.5 flex items-center justify-center">
                 <img
@@ -492,7 +473,6 @@
               </div>
             </div>
 
-            <!-- Zone C: Hanuman Ji Bank Card (Photo Full-Fit in Half Box) -->
             <div onclick="switchView('hanumanBank')" class="cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-br from-amber-100/80 via-yellow-50/90 to-orange-50/80 border border-amber-300/80 shadow-sm hover:shadow-md transition flex items-stretch h-[96px] sm:h-[116px]">
               <div class="w-1/2 bg-amber-50/90 border-r border-amber-200/80 overflow-hidden">
                 <img
@@ -514,7 +494,6 @@
           </div>
         </div>
 
-        <!-- Primary 4 KPI Cards (2x2 Compact Grid on Mobile, 4 Columns on Desktop) -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           <div onclick="switchView('salesInvoices')" class="cursor-pointer rounded-2xl p-2.5 sm:p-4 bg-gradient-to-br from-sky-50/70 to-white border border-sky-200/90 kpi-soft-pattern shadow-sm hover:border-sky-300 transition">
             <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-sky-800">NET REVENUE BILLED</div>
@@ -541,7 +520,6 @@
           </div>
         </div>
 
-        <!-- Secondary Strip + Live Sales / Expense / Profit Line Graph -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
           <div class="lg:col-span-7 bg-white rounded-2xl p-2.5 sm:p-4 border border-slate-200/90 shadow-sm grid grid-cols-3 gap-2 sm:gap-3">
             <div class="rounded-xl p-2 sm:p-3 bg-amber-50/45 border border-amber-200/70">
@@ -594,7 +572,6 @@
           </div>
         </div>
 
-        <!-- Commercial Client Accounts -->
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
           <div class="p-3.5 sm:p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
@@ -659,7 +636,6 @@
         </div>
 
         <div id="salesInvoicesPrintArea" class="space-y-4">
-        <!-- Print-Only Branded Dark Banner Header -->
         <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
           <div class="flex items-center gap-4">
             <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
@@ -768,7 +744,6 @@
         </div>
 
         <div id="allPartyPrintArea" class="space-y-4">
-        <!-- Print-Only Branded Dark Banner Header -->
         <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
           <div class="flex items-center gap-4">
             <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
@@ -895,7 +870,6 @@
 
       <!-- ==================== 5. WYSIWYG A4 SALES INVOICE STUDIO ==================== -->
       <section id="view-invoiceStudio" class="hidden space-y-4">
-        <!-- Top Action Bar -->
         <div class="max-w-[794px] mx-auto bg-white rounded-2xl px-3.5 sm:px-5 py-3 border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-2.5 no-print">
           <div class="flex items-center gap-2.5">
             <button type="button" onclick="switchView('salesInvoices')" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-[#0f2454]">
@@ -907,7 +881,6 @@
             </div>
           </div>
 
-          <!-- Edit / Preview Toggle -->
           <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-semibold">
             <button type="button" id="btnStudioEditMode" onclick="setStudioMode('edit')" class="px-3 py-1 rounded-lg bg-white text-[#0f2454] shadow-sm transition">
               Edit A4
@@ -936,9 +909,7 @@
           </div>
         </div>
 
-        <!-- DIRECT A4 PAPER SHEET (USED FOR BOTH LIVE EDITING & CLEAN A4 PRINT/PDF) -->
         <div id="studioA4SheetWrapper" class="a4-paper-frame rounded-2xl border border-slate-200/90 shadow-md overflow-hidden print-sheet">
-          <!-- 1. Dark Midnight-Navy Rounded Banner Header (Exact Screenshot Style) -->
           <div class="bg-[#0b162c] text-white px-5 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div class="flex items-center gap-3.5 sm:gap-4">
               <img
@@ -980,8 +951,6 @@
           </div>
 
           <div class="p-5 sm:p-8 space-y-5 text-xs text-slate-800">
-
-            <!-- 2. Billed To (Client / Entity) & Invoice Status / Due Summary -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/90 space-y-1.5">
                 <div class="flex items-center justify-between">
@@ -1023,7 +992,6 @@
               </div>
             </div>
 
-            <!-- 3. Line Items Table -->
             <div class="space-y-2">
               <div class="overflow-x-auto rounded-xl border border-slate-200">
                 <table class="w-full text-left border-collapse">
@@ -1051,7 +1019,6 @@
               </button>
             </div>
 
-            <!-- 4. Bottom Summary, UPI QR, Notes, Terms & Authorized Signatory -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start pt-1">
               <div class="sm:col-span-7 space-y-2.5">
                 <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
@@ -1067,7 +1034,6 @@
                   </div>
                 </div>
 
-                <!-- Green Payment Receipts History Box (Shown whenever cleared payments exist on this invoice) -->
                 <div id="studioClearedReceiptsBox" class="hidden rounded-xl border border-emerald-200/90 bg-emerald-50/75 p-3 space-y-1.5">
                   <div class="flex items-center justify-between border-b border-emerald-200/70 pb-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
@@ -1079,7 +1045,6 @@
                   <div id="studioClearedReceiptsLog" class="space-y-1 text-[10.5px] text-emerald-950"></div>
                 </div>
 
-                <!-- Notes -->
                 <div id="a4NotesBlock">
                   <div class="text-[10.5px] font-bold text-[#0f2454] mb-0.5">Notes:</div>
                   <input
@@ -1092,7 +1057,6 @@
                   <div id="invNotesCleanMirror" class="studio-clean-field hidden text-[11px] text-slate-600">Thank you for your business with CoolArt®.</div>
                 </div>
 
-                <!-- Terms & Conditions -->
                 <div id="a4TermsBlock" class="space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1">
                     <span class="text-[10.5px] font-bold text-[#0f2454]">Terms &amp; Conditions:</span>
@@ -1157,13 +1121,11 @@
                   <input type="hidden" id="invSpotRefInput" value="" />
                 </div>
 
-                <!-- Bold CoolArt Navy Blue Balance Due Bar -->
                 <div class="flex justify-between py-2.5 px-3 rounded-xl bg-[#0f2454] text-white font-bold text-sm">
                   <span>Balance Due</span>
                   <span id="studioBalanceDisplay">₹0.00</span>
                 </div>
 
-                <!-- Authorized Signatory -->
                 <div class="pt-7 text-right text-[10px] text-slate-500">
                   <div class="inline-block border-t border-blue-900/40 pt-1 px-3 font-semibold text-[#0f2454]">
                     Authorized Signatory • CoolArt®
@@ -1172,7 +1134,6 @@
               </div>
             </div>
 
-            <!-- 5. Clean Branded Invoice Bottom Strip -->
             <div class="pt-3 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
               <div class="flex items-center gap-1.5">
                 <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain" />
@@ -1184,11 +1145,9 @@
                 <span>• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
               </div>
             </div>
-
           </div>
         </div>
 
-        <!-- Confidential Internal Office Margin & Raw Cost Sheet (Below Invoice, Hidden on Print/PDF) -->
         <div id="studioInternalCostCard" class="max-w-[794px] mx-auto bg-amber-50/75 rounded-2xl p-4 border border-amber-300/80 shadow-sm space-y-3 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1272,9 +1231,7 @@
 
           <div id="payPendingInvoicesPreview" class="pt-1 no-print"></div>
 
-          <!-- All Past Cleared Payments History + A4 Print/PDF -->
           <div id="paymentsHistoryPrintArea" class="pt-4 border-t border-slate-200 space-y-3">
-            <!-- Print-Only Branded Dark Banner Header -->
             <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
               <div class="flex items-center gap-4">
                 <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
@@ -1437,7 +1394,6 @@
         </div>
 
         <div id="expensesPrintArea" class="space-y-4">
-        <!-- Print-Only Branded Dark Banner Header -->
         <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
           <div class="flex items-center gap-4">
             <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
@@ -1535,7 +1491,7 @@
         </div>
       </section>
 
-      <!-- ==================== 11. HANUMAN JI KA BANK VIEW (WITH FULL BILL & JOB COST BREAKDOWN) ==================== -->
+      <!-- ==================== 11. HANUMAN JI KA BANK VIEW ==================== -->
       <section id="view-hanumanBank" class="hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 no-print">
           <div class="flex items-center gap-2.5">
@@ -1561,7 +1517,6 @@
         </div>
 
         <div id="hanumanBankPrintArea" class="space-y-4">
-        <!-- Print-Only Branded Dark Banner Header -->
         <div class="print-only-banner hidden rounded-t-2xl bg-[#0b162c] text-white px-6 py-4 justify-between items-center gap-4">
           <div class="flex items-center gap-4">
             <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-8 object-contain" />
@@ -1621,16 +1576,18 @@
     </main>
 
     <!-- ==================== FIXED OFFICIAL FOOTER ==================== -->
-    <footer id="fixedAppFooter" class="fixed bottom-0 left-0 lg:left-[260px] right-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200/90 px-3 sm:px-6 py-1.5 sm:py-2">
-      <div class="max-w-[1260px] mx-auto flex flex-wrap items-center justify-between gap-1.5 text-[9.5px] sm:text-[11.5px] text-slate-600">
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3 sm:h-4 object-contain" />
-          <span>© 2026 <strong class="text-[#0f2454]">Cool Art®</strong>. All Rights Reserved.</span>
+    <footer id="fixedAppFooter" class="fixed bottom-0 left-0 lg:left-[260px] right-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200/90 px-3 sm:px-6 py-1.5">
+      <div class="max-w-[1260px] mx-auto flex flex-col items-center justify-center text-center leading-tight space-y-0.5">
+        <div class="text-[10.5px] sm:text-[11.5px] text-slate-700">
+          © 2026 <strong class="text-[#0f2454]">Cool Art®</strong>. All Rights Reserved.
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] text-slate-600">
           <span>Powered by</span>
           <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 sm:h-4 object-contain" />
           <span>• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
+        </div>
+        <div class="text-[9.5px] sm:text-[10px] text-slate-400 font-medium">
+          Build v11.7 • Updated 02 Dec 2026
         </div>
       </div>
     </footer>
@@ -1664,7 +1621,7 @@
     </div>
   </div>
 
-  <!-- Branded Payment Reminder Card Modal (PNG Image Download & WhatsApp Share) -->
+  <!-- Branded Payment Reminder Card Modal -->
   <div id="reminderCardModal" class="fixed inset-0 z-50 bg-[#0f2454]/75 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-5 border border-slate-200 shadow-2xl space-y-3 text-xs my-auto">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
@@ -1725,14 +1682,14 @@
   </div>
 
   <!-- Rich Modern Snackbar / Action Toast Stack -->
-  <div id="toastStack" class="fixed bottom-12 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-[95] flex flex-col gap-2.5 pointer-events-none"></div>
+  <div id="toastStack" class="fixed bottom-14 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-[95] flex flex-col gap-2.5 pointer-events-none"></div>
 
   <!-- ==================== CORE APPLICATION LOGIC ==================== -->
   <script>
     const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwXlXsEhAqRUho6zZr-amBL8GJ9BPXHcUI9X54ZRlEj8_vpLxM7UaEHrp_L8cuLFy3BUA/exec";
-    const CACHE_KEY = "coolart_cloud_ledger_v11_4_cache";
+    const CACHE_KEY = "coolart_cloud_ledger_v11_7_cache";
     const SECURITY_PIN_CODE = "2026";
-    const UNLOCK_SESSION_KEY = "coolart_unlocked_v11_4";
+    const UNLOCK_SESSION_KEY = "coolart_unlocked_v11_7";
 
     const TERMS_PRESETS = {
       photography: "1. 50% advance required to confirm shoot booking.\n2. RAW footage remains studio property unless explicitly billed.\n3. Final edited album/video delivery within 15–20 working days.",
@@ -1797,7 +1754,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    /* ---------- Modern Colored Snackbar Popups ---------- */
     function showToast(arg, opts = {}) {
       const stack = document.getElementById("toastStack");
       if (!stack) return;
@@ -1841,7 +1797,6 @@
       }, 4200);
     }
 
-    /* ---------- Security PIN Lock (PIN: 2026) ---------- */
     function initSecurityGate() {
       const overlay = document.getElementById("securityLockOverlay");
       if (!overlay) return;
@@ -1881,7 +1836,6 @@
       }
     }
 
-    /* ---------- Mobile Slide-In / Slide-Out Sidebar ---------- */
     function openMobileSidebar() {
       const sb = document.getElementById("appSidebar");
       const bd = document.getElementById("mobileSidebarBackdrop");
@@ -1915,7 +1869,6 @@
       if (ch) ch.classList.toggle("rotate-90");
     }
 
-    /* ---------- View Switcher ---------- */
     function switchView(viewName) {
       const views = [
         "dashboard",
@@ -1966,7 +1919,6 @@
       if (viewName === "hanumanBank") renderHanumanBankView();
     }
 
-    /* ---------- Case-Insensitive Cloud Sheet Field Picker ---------- */
     function pickField(row, keys, fallback = "") {
       if (!row || typeof row !== "object") return fallback;
       const map = {};
@@ -1986,8 +1938,8 @@
       try {
         const raw =
           localStorage.getItem(CACHE_KEY) ||
-          localStorage.getItem("coolart_cloud_ledger_v11_3_cache") ||
-          localStorage.getItem("coolart_cloud_ledger_v10_6_cache");
+          localStorage.getItem("coolart_cloud_ledger_v11_4_cache") ||
+          localStorage.getItem("coolart_cloud_ledger_v11_3_cache");
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.clients)) state.clients = parsed.clients;
@@ -2137,7 +2089,6 @@
         }
       } catch (err) {}
 
-      // JSONP Fallback
       const cbName = "coolartSheetCb_" + Date.now();
       window[cbName] = function (data) {
         try {
@@ -2166,7 +2117,6 @@
       }
     }
 
-    /* ---------- Ledger Calculations ---------- */
     function getPartyTotals(client) {
       const cid = String(client.client_id || "").trim();
       const cname = String(client.name || "").trim().toLowerCase();
@@ -2263,7 +2213,6 @@
       };
     }
 
-    /* ---------- Render All Dashboard & Visual Chart ---------- */
     function renderAllViews() {
       const m = computeOverallMetrics();
 
@@ -2446,7 +2395,6 @@
       }
     }
 
-    /* ---------- Sales Invoices Register ---------- */
     function populateSalesInvoicesMonthDropdown() {
       const sel = document.getElementById("siMonthFilter");
       if (!sel) return;
@@ -2562,7 +2510,6 @@
       }
     }
 
-    /* ---------- Parties Explorer & Safe Party Delete ---------- */
     function renderAllPartyExplorer() {
       const m = computeOverallMetrics();
       document.getElementById("partyStatCount").textContent = state.clients.length;
@@ -2794,7 +2741,6 @@
       }
     }
 
-    /* ---------- Direct A4 WYSIWYG Invoice Studio ---------- */
     function generateNextInvoiceId() {
       const year = new Date().getFullYear();
       const nums = state.invoices
@@ -3388,7 +3334,6 @@
       }
       showToast({ title: "Preparing Auto-Fit A4 PDF", subtitle: "Fitting full A4 width cleanly without clipping...", theme: "teal" });
 
-      // Clone into an offscreen 794px A4 container with overflow:visible so no column or digit is ever clipped
       const host = document.createElement("div");
       host.style.position = "fixed";
       host.style.left = "-9999px";
@@ -3446,7 +3391,6 @@
       }
     }
 
-    /* ---------- Record Payment In, History & Payment Out ---------- */
     function openPaymentModal(preselectClientId = "", preselectInvoiceId = "") {
       const sel = document.getElementById("payClientSelect");
       sel.innerHTML =
@@ -3640,7 +3584,6 @@
       switchView("expenses");
     }
 
-    /* ---------- Official Statement (Exact Dark Midnight-Navy Banner Header) ---------- */
     function openClientStatement(clientId) {
       populateStatementClientDropdown(clientId);
       switchView("officialStatement");
@@ -3691,32 +3634,33 @@
           running = round2(running + e.debit - e.credit);
           return `
             <tr class="border-b border-slate-200 align-top">
-              <td class="py-2 px-2.5 whitespace-nowrap tabular-nums">${formatDateDMY(e.date)}</td>
-              <td class="py-2 px-2.5 font-semibold text-[#0f2454] whitespace-nowrap tabular-nums">${escapeHtml(e.ref)}</td>
-              <td class="py-2 px-2.5 text-slate-700 leading-snug">${escapeHtml(e.desc)}</td>
-              <td class="py-2 px-2.5 text-right whitespace-nowrap tabular-nums">${e.debit ? formatINR(e.debit) : "—"}</td>
-              <td class="py-2 px-2.5 text-right text-emerald-700 whitespace-nowrap tabular-nums">${e.credit ? formatINR(e.credit) : "—"}</td>
-              <td class="py-2 px-2.5 text-right font-bold text-[#0f2454] whitespace-nowrap tabular-nums">${formatINR(running)}</td>
+              <td class="py-2 px-3 whitespace-nowrap tabular-nums">${formatDateDMY(e.date)}</td>
+              <td class="py-2 px-3 font-semibold text-[#0f2454] whitespace-nowrap tabular-nums">${escapeHtml(e.ref)}</td>
+              <td class="py-2 px-3 text-slate-700 leading-snug">${escapeHtml(e.desc)}</td>
+              <td class="py-2 px-3 text-right whitespace-nowrap tabular-nums">${e.debit ? formatINR(e.debit) : "—"}</td>
+              <td class="py-2 px-3 text-right text-emerald-700 whitespace-nowrap tabular-nums">${e.credit ? formatINR(e.credit) : "—"}</td>
+              <td class="py-2 px-3 text-right font-bold text-[#0f2454] whitespace-nowrap tabular-nums">${formatINR(running)}</td>
             </tr>`;
         })
         .join("");
 
       sheet.innerHTML = `
-        <!-- Dark Midnight-Navy Rounded Banner Header (Exact Screenshot Style) -->
-        <div class="bg-[#0b162c] text-white px-5 sm:px-7 py-4 sm:py-5 flex flex-row justify-between items-center gap-4">
-          <div class="flex items-center gap-3.5 sm:gap-4">
+        <div class="bg-[#0b162c] text-white px-4 sm:px-7 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3.5">
+          <div class="flex items-center gap-3 sm:gap-4 min-w-0">
             <img src="cool-art-logo white.png" onerror="handleCoolArtWhiteLogoFallback(this)" alt="CoolArt®" class="h-7 sm:h-9 object-contain shrink-0" />
             <div class="w-px h-9 bg-slate-600/75 shrink-0"></div>
-            <div>
+            <div class="min-w-0">
               <div class="text-xs sm:text-[15px] font-extrabold uppercase tracking-wider text-white leading-tight">COMMERCIAL ACCOUNTS DIVISION</div>
               <div class="text-[10.5px] sm:text-xs text-slate-300 mt-0.5">Branding • Signage • Large-Format Fabrication</div>
             </div>
           </div>
-          <div class="text-right shrink-0">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
-              OFFICIAL LEDGER STATEMENT
-            </span>
-            <div class="mt-1 text-base sm:text-lg font-extrabold text-white tracking-tight">${escapeHtml(client.name)}</div>
+          <div class="w-full sm:w-auto pt-2.5 sm:pt-0 border-t sm:border-t-0 border-slate-700/70 flex sm:block items-center justify-between sm:text-right shrink-0">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
+                OFFICIAL LEDGER STATEMENT
+              </span>
+              <div class="mt-1 text-base sm:text-lg font-extrabold text-white tracking-tight">${escapeHtml(client.name)}</div>
+            </div>
             <div class="mt-0.5 text-[11px] text-slate-300 tabular-nums">Date: <span class="font-bold text-white">${formatDateDMY(getTodayISO())}</span></div>
           </div>
         </div>
@@ -3727,22 +3671,22 @@
             <div>${escapeHtml(client.address || "Main Market, Nahal, Atrauli, Dist. Aligarh (U.P.)")}</div>
           </div>
 
-          <div class="grid grid-cols-3 gap-3 text-center tabular-nums">
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500">Total Billed</div><div class="font-bold text-sm text-[#0f2454]">${formatINR(t.billed)}</div></div>
-            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] text-emerald-700">Total Cleared</div><div class="font-bold text-sm text-emerald-700">${formatINR(t.cleared)}</div></div>
-            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200"><div class="text-[10px] text-rose-700">Closing Due</div><div class="font-bold text-sm text-rose-600">${formatINR(t.due)}</div></div>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center tabular-nums">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500">Total Billed</div><div class="font-bold text-xs sm:text-sm text-[#0f2454]">${formatINR(t.billed)}</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] text-emerald-700">Total Cleared</div><div class="font-bold text-xs sm:text-sm text-emerald-700">${formatINR(t.cleared)}</div></div>
+            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200"><div class="text-[10px] text-rose-700">Closing Due</div><div class="font-bold text-xs sm:text-sm text-rose-600">${formatINR(t.due)}</div></div>
           </div>
 
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse table-fixed">
+            <table class="w-full min-w-[660px] text-left border-collapse">
               <thead>
                 <tr class="bg-[#0f2454] text-white uppercase text-[10px] whitespace-nowrap">
-                  <th class="py-2 px-2.5 w-[13%]">Date</th>
-                  <th class="py-2 px-2.5 w-[19%]">Ref #</th>
-                  <th class="py-2 px-2.5 w-[32%]">Particulars</th>
-                  <th class="py-2 px-2.5 text-right w-[12%]">Billed (₹)</th>
-                  <th class="py-2 px-2.5 text-right w-[12%]">Cleared (₹)</th>
-                  <th class="py-2 px-2.5 text-right w-[12%]">Balance (₹)</th>
+                  <th class="py-2.5 px-3 w-[95px]">Date</th>
+                  <th class="py-2.5 px-3 w-[135px]">Ref #</th>
+                  <th class="py-2.5 px-3">Particulars</th>
+                  <th class="py-2.5 px-3 text-right w-[95px]">Billed (₹)</th>
+                  <th class="py-2.5 px-3 text-right w-[95px]">Cleared (₹)</th>
+                  <th class="py-2.5 px-3 text-right w-[100px]">Balance (₹)</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml || `<tr><td colspan="6" class="py-4 text-center text-slate-400">No ledger transactions yet</td></tr>`}</tbody>
@@ -3781,7 +3725,6 @@
       window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    /* ---------- Expenses & Create Expense View ---------- */
     function renderExpensesView() {
       const tbody = document.getElementById("expensesTableBody");
       const mob = document.getElementById("expensesMobileCards");
@@ -3897,7 +3840,6 @@
       switchView("expenses");
     }
 
-    /* ---------- Hanuman Ji Ka Bank View (With Bill Amt, Job Cost, Net Profit & 10% Seva) ---------- */
     function renderHanumanBankView() {
       const m = computeOverallMetrics();
       const realizedProfit = Math.max(0, round2(m.totalCleared - m.totalJobCost - m.totalExpenses));
@@ -4022,7 +3964,6 @@
       showToast({ title: "Hanuman Ji Seva Recorded", subtitle: `${formatINR(amount)} • ${purpose}`, theme: "amber" });
     }
 
-    /* ---------- Branded Payment Reminder Card Generator ---------- */
     function openPaymentReminderModal(preselectClientId = "") {
       const modal = document.getElementById("reminderCardModal");
       const sel = document.getElementById("reminderClientSelect");
@@ -4105,7 +4046,6 @@
       downloadReminderCardImage();
     }
 
-    /* ---------- Full Excel (.xls) Offline Backup ---------- */
     function downloadFullExcelBackup() {
       const makeRows = (arr) =>
         arr.length
@@ -4133,7 +4073,6 @@
       showToast({ title: "Excel Backup Downloaded", subtitle: "All 6 sheets exported in .xls format", theme: "teal" });
     }
 
-    /* ---------- Sidebar Shining Silver Digital Clock ---------- */
     function initSidebarDigitalClock() {
       const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -4156,7 +4095,6 @@
       setInterval(tickClock, 1000);
     }
 
-    /* ---------- Bootstrap Application ---------- */
     window.addEventListener("DOMContentLoaded", () => {
       initSecurityGate();
       initSidebarDigitalClock();
