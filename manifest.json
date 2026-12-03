@@ -13,19 +13,13 @@
 "icons": [
 {
 "src": "fevicon.png",
-"sizes": "192x192",
+"sizes": "1000x1000",
 "type": "image/png",
 "purpose": "any"
 },
 {
 "src": "fevicon.png",
-"sizes": "512x512",
-"type": "image/png",
-"purpose": "any"
-},
-{
-"src": "fevicon.png",
-"sizes": "512x512",
+"sizes": "1000x1000",
 "type": "image/png",
 "purpose": "maskable"
 }
