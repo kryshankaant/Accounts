@@ -675,7 +675,7 @@
             </div>
           </div>
           <div class="text-right">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SALES REGISTER</span>
+            <span class="inline-flex items-center justify-center leading-none px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SALES REGISTER</span>
             <div class="text-base font-extrabold text-white mt-1">All Commercial Invoices</div>
             <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="siPrintDateSpan"></span></div>
           </div>
@@ -783,7 +783,7 @@
             </div>
           </div>
           <div class="text-right">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">PARTIES DIRECTORY</span>
+            <span class="inline-flex items-center justify-center leading-none px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">PARTIES DIRECTORY</span>
             <div class="text-base font-extrabold text-white mt-1">Client Accounts Summary</div>
             <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="partyPrintDateSpan"></span></div>
           </div>
@@ -959,22 +959,22 @@
             </div>
 
             <div class="sm:text-right shrink-0">
-              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
+              <span class="inline-flex items-center justify-center leading-none px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
                 COMMERCIAL INVOICE
               </span>
-              <div class="mt-1 flex sm:justify-end items-center gap-1 text-lg sm:text-xl font-extrabold text-white tracking-tight tabular-nums">
+              <div class="mt-1.5 flex sm:justify-end items-center gap-1 text-lg sm:text-xl font-extrabold text-white tracking-tight tabular-nums leading-none">
                 <input
                   type="text"
                   id="invIdInput"
                   oninput="syncStudioHeaderMirrors()"
                   class="studio-edit-field w-36 sm:text-right px-2 py-0.5 rounded-lg border border-slate-600 bg-slate-800/80 font-extrabold text-white text-sm focus:outline-none focus:border-emerald-400"
                 />
-                <span id="invIdCleanMirror" class="studio-clean-field hidden font-extrabold text-white">INV-2026-001</span>
+                <span id="invIdCleanMirror" class="studio-clean-field hidden font-extrabold text-white leading-none">INV-2026-001</span>
               </div>
-              <div class="mt-0.5 flex sm:justify-end items-center gap-1.5 text-[11px] text-slate-300 tabular-nums">
+              <div class="mt-1 flex sm:justify-end items-center gap-1.5 text-[11px] text-slate-300 tabular-nums leading-none">
                 <span>Date:</span>
                 <input type="date" id="invDateInput" onchange="syncStudioHeaderMirrors()" class="studio-edit-field px-1.5 py-0.5 rounded border border-slate-600 bg-slate-800/80 font-semibold text-white text-[11px]" />
-                <span id="invDateCleanMirror" class="studio-clean-field hidden font-bold text-white">—</span>
+                <span id="invDateCleanMirror" class="studio-clean-field hidden font-bold text-white leading-none">—</span>
               </div>
             </div>
           </div>
@@ -1063,15 +1063,15 @@
                   </div>
                 </div>
 
-                <div id="studioClearedReceiptsBox" class="hidden rounded-xl border border-emerald-200/90 bg-emerald-50/75 p-3 space-y-1.5">
-                  <div class="flex items-center justify-between border-b border-emerald-200/70 pb-1">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
-                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                      Payment Receipts History
+                <div id="studioClearedReceiptsBox" class="hidden rounded-xl border border-emerald-200/90 bg-emerald-50/75 px-3 py-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between border-b border-emerald-200/70 pb-1.5">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800 leading-normal">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
+                      <span>Payment Receipts History</span>
                     </span>
-                    <span id="studioClearedReceiptsCountBadge" class="text-[10px] font-bold text-emerald-700 tabular-nums"></span>
+                    <span id="studioClearedReceiptsCountBadge" class="text-[10px] font-bold text-emerald-700 tabular-nums leading-normal"></span>
                   </div>
-                  <div id="studioClearedReceiptsLog" class="space-y-1 text-[10.5px] text-emerald-950"></div>
+                  <div id="studioClearedReceiptsLog" class="space-y-1 text-[10.5px] text-emerald-950 leading-normal"></div>
                 </div>
 
                 <div id="a4NotesBlock">
@@ -1146,13 +1146,9 @@
                       <option value="Bank Transfer">Bank</option>
                       <option value="Spot Payment">Spot</option>
                     </select>
-                  </div>
-                  <input type="hidden" id="invSpotRefInput" value="" />
-                </div>
-
-                <div class="flex justify-between py-2.5 px-3 rounded-xl bg-[#0f2454] text-white font-bold text-sm">
-                  <span>Balance Due</span>
-                  <span id="studioBalanceDisplay">₹0.00</span>
+                <div class="flex items-center justify-between py-3 px-3.5 rounded-xl bg-[#0f2454] text-white font-bold text-sm leading-none">
+                  <span class="leading-none">Balance Due</span>
+                  <span id="studioBalanceDisplay" class="leading-none">₹0.00</span>
                 </div>
 
                 <div class="pt-7 text-right text-[10px] text-slate-500">
@@ -1163,15 +1159,19 @@
               </div>
             </div>
 
-            <div class="pt-3 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
-              <div class="flex items-center gap-1.5">
-                <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain" />
-                <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
+            <div class="px-3 py-2 rounded-lg bg-slate-50/90 border border-slate-200/80 text-[9.5px] text-slate-600 leading-relaxed">
+              <strong class="text-[#0f2454]">Declaration:</strong> This is a Sales/Commercial Bill issued by an unregistered supplier whose aggregate turnover is within the statutory GST exemption threshold. No GST has been charged, and Input Tax Credit (ITC) is not applicable on this invoice.
+            </div>
+
+            <div class="pt-3 mt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
+              <div class="inline-flex items-center gap-2 leading-none">
+                <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain block" />
+                <span class="font-semibold text-[#0f2454] leading-none">• You Think, We Make</span>
               </div>
-              <div class="flex items-center gap-1.5">
-                <span>Powered by</span>
-                <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 object-contain" />
-                <span>• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
+              <div class="inline-flex items-center gap-1.5 leading-none">
+                <span class="leading-none">Powered by</span>
+                <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 object-contain block" />
+                <span class="leading-none">• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
               </div>
             </div>
           </div>
@@ -1271,7 +1271,7 @@
                 </div>
               </div>
               <div class="text-right">
-                <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">PAYMENT RECEIPTS</span>
+                <span class="inline-flex items-center justify-center leading-none px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">PAYMENT RECEIPTS</span>
                 <div class="text-base font-extrabold text-white mt-1">Cleared Receipts Register</div>
                 <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="payPrintDateSpan"></span></div>
               </div>
@@ -1433,7 +1433,7 @@
             </div>
           </div>
           <div class="text-right">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">EXPENSE REGISTER</span>
+            <span class="inline-flex items-center justify-center leading-none px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">EXPENSE REGISTER</span>
             <div class="text-base font-extrabold text-white mt-1">Office &amp; Operating Overheads</div>
             <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="expPrintDateSpan"></span></div>
           </div>
@@ -1556,7 +1556,7 @@
             </div>
           </div>
           <div class="text-right">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SEVA LEDGER</span>
+            <span class="inline-flex items-center justify-center leading-none px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">SEVA LEDGER</span>
             <div class="text-base font-extrabold text-white mt-1">Hanuman Ji Ka Bank (10%)</div>
             <div class="text-[11px] text-slate-300">Date: <span class="font-bold text-white" id="hbPrintDateSpan"></span></div>
           </div>
@@ -1610,13 +1610,13 @@
         <div class="text-[10.5px] sm:text-[11.5px] text-slate-700">
           © 2026 <strong class="text-[#0f2454]">Cool Art®</strong>. All Rights Reserved.
         </div>
-        <div class="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] text-slate-600">
-          <span>Powered by</span>
-          <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 sm:h-4 object-contain" />
-          <span>• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
+        <div class="inline-flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] text-slate-600 leading-none">
+          <span class="leading-none">Powered by</span>
+          <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 sm:h-4 object-contain block" />
+          <span class="leading-none">• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
         </div>
         <div class="text-[9.5px] sm:text-[10px] text-slate-400 font-medium">
-          Build v11.7 • Updated 02 Dec 2026
+          Build v11.8 • Updated 13 Dec 2026
         </div>
       </div>
     </footer>
@@ -1679,7 +1679,7 @@
               <div class="text-[9px] text-slate-300">Branding • Signage • Large-Format Fabrication</div>
             </div>
           </div>
-          <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold uppercase">
+          <span class="inline-flex items-center justify-center leading-none px-2 py-1 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold uppercase shrink-0">
             PAYMENT REMINDER
           </span>
         </div>
@@ -1687,14 +1687,14 @@
         <div id="reminderCardBodyContent" class="p-4 space-y-3 text-xs text-slate-800"></div>
 
         <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 text-[9px] text-slate-500">
-          <div class="flex items-center gap-1.5">
-            <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3 object-contain" />
-            <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
+          <div class="inline-flex items-center gap-1.5 leading-none">
+            <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3 object-contain block" />
+            <span class="font-semibold text-[#0f2454] leading-none">• You Think, We Make</span>
           </div>
-          <div class="flex items-center gap-1">
-            <span>Powered by</span>
-            <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi" class="h-3 object-contain" />
-            <span>• <strong class="text-[#0f2454]">Cool Art®</strong></span>
+          <div class="inline-flex items-center gap-1 leading-none">
+            <span class="leading-none">Powered by</span>
+            <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi" class="h-3 object-contain block" />
+            <span class="leading-none">• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
           </div>
         </div>
       </div>
@@ -3150,9 +3150,9 @@
           logEl.innerHTML = list
             .map(
               (p, i) => `
-              <div class="flex items-center justify-between gap-2 py-0.5 border-b border-emerald-200/40 last:border-b-0">
-                <span class="truncate"><strong class="text-emerald-800">#${i + 1}</strong> • ${formatDateDMY(p.date)} <span class="text-emerald-700">(${escapeHtml(p.mode || "Payment")})</span></span>
-                <strong class="text-emerald-800 shrink-0 tabular-nums">${formatINR(p.amount)}</strong>
+              <div class="flex items-center justify-between gap-2 py-1 border-b border-emerald-200/40 last:border-b-0 leading-normal">
+                <span class="leading-normal"><strong class="text-emerald-800">#${i + 1}</strong> • ${formatDateDMY(p.date)} <span class="text-emerald-700">(${escapeHtml(p.mode || "Payment")})</span></span>
+                <strong class="text-emerald-800 shrink-0 tabular-nums leading-normal">${formatINR(p.amount)}</strong>
               </div>`
             )
             .join("");
@@ -3685,10 +3685,10 @@
           </div>
           <div class="w-full sm:w-auto pt-2.5 sm:pt-0 border-t sm:border-t-0 border-slate-700/70 flex sm:block items-center justify-between sm:text-right shrink-0">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
+              <span class="inline-flex items-center justify-center leading-none px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider">
                 OFFICIAL LEDGER STATEMENT
               </span>
-              <div class="mt-1 text-base sm:text-lg font-extrabold text-white tracking-tight">${escapeHtml(client.name)}</div>
+              <div class="mt-1.5 text-base sm:text-lg font-extrabold text-white tracking-tight">${escapeHtml(client.name)}</div>
             </div>
             <div class="mt-0.5 text-[11px] text-slate-300 tabular-nums">Date: <span class="font-bold text-white">${formatDateDMY(getTodayISO())}</span></div>
           </div>
@@ -3723,14 +3723,14 @@
           </div>
 
           <div class="pt-3 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
-            <div class="flex items-center gap-1.5">
-              <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain" />
-              <span class="font-semibold text-[#0f2454]">CoolArt® • You Think, We Make</span>
+            <div class="inline-flex items-center gap-2 leading-none">
+              <img src="cool art logo_2.png" onerror="handleCoolArtDarkLogoFallback(this)" alt="CoolArt®" class="h-3.5 object-contain block" />
+              <span class="font-semibold text-[#0f2454] leading-none">• You Think, We Make</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span>Powered by</span>
-              <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 object-contain" />
-              <span>• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
+            <div class="inline-flex items-center gap-1.5 leading-none">
+              <span class="leading-none">Powered by</span>
+              <img src="logo.png" onerror="this.style.display='none'" alt="MunimJi by Cool Art®" class="h-3.5 object-contain block" />
+              <span class="leading-none">• Developed by <strong class="text-[#0f2454]">Cool Art®</strong></span>
             </div>
           </div>
         </div>
